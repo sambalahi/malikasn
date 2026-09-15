@@ -12,7 +12,11 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts",
-    "db:push": "prisma db push"
+    "db:push": "prisma db push",
+    "db:push:prod": "prisma db push --schema prisma/schema.production.prisma",
+    "db:generate:prod": "prisma generate --schema prisma/schema.production.prisma",
+    "db:seed:prod": "tsx prisma/seed.ts",
+    "db:setup:prod": "npm run db:generate:prod && npm run db:push:prod && npm run db:seed:prod"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
