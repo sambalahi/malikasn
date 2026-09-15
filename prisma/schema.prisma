@@ -1,0 +1,248 @@
+// Prisma schema — Commune de Malika
+// =====================================================
+// Pour la production : PostgreSQL
+//   DATABASE_URL="postgresql://user:password@localhost:5432/malika"
+// Pour la démonstration locale (aucun serveur requis) : SQLite
+//   DATABASE_URL="file:./dev.db"
+// Modifiez le provider ci-dessous selon votre environnement.
+// =====================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  firstName    String?
+  lastName     String?
+  email        String        @unique
+  passwordHash String
+  role         String        @default("EDITEUR")
+  department   String?
+  service      String? // code de rattachement pour les agents de service (ex. "etat-civil")
+  active       Boolean       @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  requests     Demande[]
+  signals      Signalement[]
+  medias       Media[]
+}
+
+model Media {
+  id             String   @id @default(cuid())
+  filename       String
+  path           String
+  mimeType       String
+  size           Int
+  alt            String?
+  uploaderUserId String?
+  uploader       User?    @relation(fields: [uploaderUserId], references: [id])
+  createdAt      DateTime @default(now())
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  articles  Article[]
+}
+
+model Article {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  title      String
+  excerpt    String?
+  content    String
+  image      String?
+  author     String?
+  tags       String    @default("[]")
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+  published  Boolean   @default(true)
+  featured   Boolean   @default(false)
+  date       DateTime  @default(now())
+  views      Int       @default(0)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Projet {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  status      String   @default("PLANIFIE")
+  progress    Int      @default(0)
+  category    String?
+  location    String?
+  budget      String?
+  timeline    String?
+  partners    String?
+  supervisor  String?
+  image       String?
+  visible     Boolean  @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model DocumentItem {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  year        String
+  date        DateTime @default(now())
+  description String?
+  fileSize    String?
+  size        Int?
+  format      String
+  downloadUrl String?
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EventItem {
+  id          String   @id @default(cuid())
+  title       String
+  type        String
+  date        DateTime
+  time        String?
+  location    String
+  description String?
+  image       String?
+  createdAt   DateTime @default(now())
+}
+
+model Service {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  name              String
+  description       String
+  audience          String?
+  requiredDocuments String?
+  cost              String?
+  timeline          String?
+  location          String?
+  hours             String?
+  department        String?
+  faq               String   @default("[]")
+  active            Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Demarche {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  title             String
+  summary           String
+  steps             String   @default("[]")
+  requiredDocuments String   @default("[]")
+  cost              String?
+  timeline          String?
+  serviceSlug       String?
+  phone             String?
+  email             String?
+  department        String?
+  location          String?
+  active            Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model BudgetItem {
+  id        String   @id @default(cuid())
+  year      Int
+  section   String   // FONCTIONNEMENT | INVESTISSEMENT
+  direction String   // RECETTES | DEPENSES
+  line      String   // intitulé de la ligne budgétaire
+  prevu     Int      @default(0)
+  realise   Int      @default(0)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([year])
+  @@index([section, direction])
+}
+
+model Demande {
+  id           String   @id @default(cuid())
+  trackingCode String   @unique
+  serviceSlug  String
+  serviceName  String
+  status       String   @default("RECU")
+  fullName     String
+  phone        String
+  email        String?
+  description  String?
+  attachments  String        @default("[]")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  userId       String?
+  user         User?         @relation(fields: [userId], references: [id])
+}
+
+model Signalement {
+  id           String   @id @default(cuid())
+  trackingCode String   @unique
+  category     String
+  description  String
+  location     String?
+  photo        String?
+  status       String   @default("RECU")
+  fullName     String
+  phone        String
+  email        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  topic     String
+  content   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Organigramme {
+  id        Int      @id @default(1)
+  data      String
+  updatedAt DateTime @updatedAt
+}
+
+model SiteData {
+  key       String   @id
+  data      String
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  module     String?
+  objectType String?
+  objectId   String?
+  result     String?
+  ip         String?
+  userId     String?
+  data       String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([module])
+}

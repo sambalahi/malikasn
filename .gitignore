@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+
+# Uploads administrés (médias officiels)
+public/uploads/
+
+# Next.js build output
+.next
+out
+*.tsbuildinfo
+
+# Base de données locale (SQLite / Prisma)
+prisma/*.db
+prisma/*.db-journal
+prisma/dev.db*
+
+# Environment (secrets) — jamais versionnés
+.env
+.env.local
+.env*.local
+
+# Auto-generated
+next-env.d.ts
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

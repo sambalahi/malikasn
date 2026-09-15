@@ -1,0 +1,221 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 0 77 128;
+    --color-primary-light: 0 106 156;
+    --color-accent: 217 140 43;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    @apply bg-white text-slate-700 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-slate-900;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary-900;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2;
+  }
+
+  .link-primary {
+    @apply font-medium text-primary no-underline transition-colors duration-200 hover:text-primary-700;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 ease-out focus-ring;
+  }
+
+  .btn:active {
+    @apply scale-[0.97];
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white shadow-md shadow-primary/20 hover:bg-primary-700 hover:shadow-lg hover:shadow-primary/25;
+  }
+
+  .btn-secondary {
+    @apply btn border border-primary/20 bg-primary/5 text-primary hover:border-primary/40 hover:bg-primary/10 hover:shadow-sm;
+  }
+
+  .btn-outline {
+    @apply btn border border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:text-primary hover:shadow-sm;
+  }
+
+  .btn-white {
+    @apply btn bg-white text-primary shadow-md hover:bg-slate-50 hover:shadow-lg;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent text-white shadow-md shadow-accent/20 hover:bg-accent-600 hover:shadow-lg hover:shadow-accent/25;
+  }
+
+  .section-label {
+    @apply text-sm font-bold uppercase tracking-widest text-primary;
+  }
+
+  .section-title {
+    @apply mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem];
+  }
+
+  .section-subtitle {
+    @apply mt-4 max-w-2xl text-lg leading-relaxed text-slate-500;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-100/80 bg-white shadow-card transition-all duration-300 ease-out;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:shadow-card-hover hover:border-slate-200/60;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-lg;
+  }
+
+  .glass-dark {
+    @apply bg-slate-900/70 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-200;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-50 text-primary;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent-50 text-accent-600;
+  }
+
+  .badge-gray {
+    @apply badge bg-slate-100 text-slate-600;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-50 text-emerald-700;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber-50 text-amber-700;
+  }
+
+  .badge-red {
+    @apply badge bg-red-50 text-red-700;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition-all duration-200 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10 focus:shadow-sm;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-medium text-slate-700;
+  }
+
+  .prose-malika {
+    @apply prose prose-slate max-w-none prose-headings:tracking-tight prose-a:text-primary prose-a:no-underline hover:prose-a:text-primary-700;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-primary-600 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-accent {
+    @apply bg-gradient-to-r from-accent to-accent-400 bg-clip-text text-transparent;
+  }
+
+  .section-divider {
+    @apply relative h-24 overflow-hidden;
+  }
+
+  .section-divider::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent;
+  }
+}
+
+/* Accessibilité : réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  @apply font-sans;
+  z-index: 0;
+}
+
+.leaflet-control-attribution {
+  @apply text-[10px] text-slate-400;
+}
+
+/* Scrollbar premium */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #94a3b8, #64748b);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+.animate-blob {
+  animation: blob 12s infinite ease-in-out;
+}
+
+/* Smooth section transitions */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
