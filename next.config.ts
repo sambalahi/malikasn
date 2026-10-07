@@ -15,7 +15,7 @@ const securityHeaders = [
     value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   },
   { key: "X-DNS-Prefetch-Control", value: "on" },
-  ...(isProd
+  ...(isProd && process.env.VERCEL
     ? [{ key: "Strict-Transport-Security", value: "max-age=15552000; includeSubDomains" }]
     : []),
 ];
