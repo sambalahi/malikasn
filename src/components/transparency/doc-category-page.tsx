@@ -5,6 +5,8 @@ import { getCollection } from "@/lib/data/site-store";
 import { documents as fallback } from "@/lib/data/documents";
 import { DocumentCard } from "@/components/widgets/document-card";
 import { Alert } from "@/components/ui/alert";
+import { EmptyState } from "@/components/ui/empty-state";
+import { IconDocument } from "@/components/icons";
 
 export async function DocCategoryPage({
   title,
@@ -24,7 +26,7 @@ export async function DocCategoryPage({
         subtitle={subtitle}
         crumbs={[{ label: "Transparence", href: "/transparence" }, { label: title }]}
       />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           {filtered.length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -34,12 +36,11 @@ export async function DocCategoryPage({
             </div>
           ) : (
             <Reveal>
-              <div className="rounded-2xl border border-dashed border-slate-300 p-16 text-center">
-                <p className="text-slate-500">
-                  Les documents de cette catégorie seront publiés prochainement par la
-                  municipalité.
-                </p>
-              </div>
+              <EmptyState
+                icon={<IconDocument className="h-6 w-6" />}
+                title="Aucun acte dans cette catégorie"
+                description="Cette catégorie ne comporte pas encore d'acte référencé au fonds documentaire communal."
+              />
             </Reveal>
           )}
           <Alert variant="info" className="mt-10">

@@ -33,7 +33,7 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center">
       <div
-        className="absolute inset-0 bg-slate-900/50 backdrop-blur-md animate-fade-in"
+        className="absolute inset-0 bg-night-950/60 backdrop-blur-md animate-fade-in"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -42,7 +42,7 @@ export function Modal({
         aria-modal="true"
         aria-label={title}
         className={cn(
-          "relative z-10 flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl",
+          "relative z-10 flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-surface shadow-2xl sm:rounded-3xl",
           "animate-fade-zoom-in"
         )}
       >

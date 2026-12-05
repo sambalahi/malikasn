@@ -1,0 +1,5 @@
+src/app/(site)/page.tsx(250,6): error TS17008: JSX element 'section' has no corresponding closing tag.
+src/app/(site)/page.tsx(252,8): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/app/(site)/page.tsx(256,10): error TS17008: JSX element 'div' has no corresponding closing tag.
+src/app/(site)/page.tsx(300,13): error TS1005: '</' expected.
+src/app/(site)/page.tsx(300,13): error TS1005: '}' expected.

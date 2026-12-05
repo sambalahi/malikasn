@@ -1,0 +1,163 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Hero } from "@/components/home/hero";
+import { Section } from "@/components/ui/section";
+import { Reveal } from "@/components/widgets/reveal";
+import { MaireSection } from "@/components/home/maire-section";
+import { GallerySection } from "@/components/home/gallery-section";
+import { DocumentsSection } from "@/components/home/documents-section";
+import { TransparencyTeaser } from "@/components/home/transparency-teaser";
+import { OrganigrammeSection } from "@/components/home/organigramme-section";
+import { CtaSection } from "@/components/home/cta-section";
+import { ProjectsTeaser } from "@/components/home/parteners-section";
+import { services as fallbackServices } from "@/lib/data/services";
+import { articles as fallbackArticles } from "@/lib/data/articles";
+import { projets as fallbackProjets } from "@/lib/data/projets";
+import { events as fallbackEvents } from "@/lib/data/events";
+import { getCollection, getSiteConfig } from "@/lib/data/site-store";
+import { formatDate } from "@/lib/utils";
+import { IconArrowRight } from "@/components/icons";
+
+export const revalidate = 60;
+
+function HeroSkeleton() {
+  return (
+    <section className="relative overflow-hidden bg-primary" aria-hidden="true">
+      <div className="flex min-h-[55vh] items-center justify-center py-28 sm:min-h-[60vh] sm:py-36">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-white" />
+      </div>
+    </section>
+  );
+}
+
+function SectionSkeleton({ dark = false }: { dark?: boolean }) {
+  return (
+    <section
+      className={dark ? "bg-night-950 py-20 lg:py-24" : "bg-slate-50 py-20 lg:py-24"}
+      aria-hidden="true"
+    >
+      <div className="container-site space-y-6">
+        <div className="h-3.5 w-28 animate-pulse rounded bg-slate-200" />
+        <div className="h-8 w-72 max-w-full animate-pulse rounded-lg bg-slate-200" />
+        <div className="grid gap-6 md:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-52 animate-pulse rounded-2xl bg-slate-100" />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutTeaser() {
+  return (
+    <section className="relative overflow-hidden bg-slate-50 py-20 lg:py-24">
+      <div className="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
+      <div className="container-site relative grid items-center gap-12 lg:grid-cols-2">
+        <Reveal direction="left">
+          <div className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-slate-100">
+              <Image
+                src="/images/Territoire.jpg"
+                alt="Vue du territoire de la commune de Malika"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <div className="absolute -bottom-6 -right-6 hidden rounded-2xl bg-white/95 p-5 shadow-soft-lg ring-1 ring-slate-100 backdrop-blur-sm sm:block">
+              <p className="text-3xl font-extrabold text-primary-600">
+                <span />
+              </p>
+              <p className="text-sm text-slate-500">Commune au service de la population</p>
+            </div>
+            <div className="absolute -left-4 top-8 hidden items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 shadow-soft-lg ring-1 ring-slate-100 backdrop-blur-sm lg:flex">
+              <span className="h-4 w-4 text-primary-700" />
+              <span className="text-sm font-semibold text-slate-700">Dakar · Keur Massar</span>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={120} direction="right">
+          <p className="section-label">La Commune de Malika</p>
+          <h2 className="section-title">
+            Une municipalité moderne, transparente et proche de vous
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate-600">
+            Située dans le département de Keur Massar, dans la région de Dakar, la Commune de
+            Malika met en œuvre une politique publique locale orientée vers le bien-être de sa
+            population : services de proximité, infrastructures, jeunesse, femmes, sport, culture
+            et environnement.
+          </p>
+          <ul className="mt-6 space-y-3">
+            {[
+              "Des services publics de proximité et accessibles",
+              "Une gestion transparente et ouverte aux citoyens",
+              "Un territoire riche : plage, lac de Wouye, espaces naturels",
+              "Une jeunesse engagée et des initiatives citoyennes",
+            ].map((item) => (
+              <li key={item} className="group flex items-start gap-3 text-slate-700">
+                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-600 transition-all duration-300 group-hover:bg-primary group-hover:text-white">
+                  <span className="h-3 w-3" />
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/la-commune" className="btn-primary">
+              Découvrir la commune
+            </Link>
+            <Link href="/institution" className="btn-outline">
+              L&apos;institution municipale
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function ServicesSection({ services }: { services: typeof fallbackServices }) {
+  const featured = services.slice(0, 8);
+  return (
+    <section className="relative overflow-hidden bg-surface py-20 lg:py-24">
+      <div className="container-site">
+        <Reveal>
+          <Section
+            label="Services aux citoyens"
+            title="Vos services en quelques clics"
+            subtitle="État civil, urbanisme, fiscalité, voirie… retrouvez l'ensemble des démarches municipales et le détail de chaque procédure."
+          />
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((s, i) => (
+            <Reveal key={s.id} delay={i * 60}>
+              <article className="p-4 rounded-xl bg-surface/50 hover:bg-surface/80 transition-colors duration-300">
+                <h3 className="font-medium text-slate-900">{s.name}</h3>
+                <p className="text-sm text-slate-500 line-clamp-2">{s.description}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+import ProjectsTeaser from "@/components/home/parteners-section";
+
+export default function SitePage() {
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <section className="relative overflow-hidden bg-primary">
+        <Hero />
+      </section>
+      <AboutTeaser />
+      <GallerySection />
+      <ServicesSection services={fallbackServices} />
+      <CtaSection />
+      <ProjectsTeaser />
+    </main>
+  );
+}

@@ -8,7 +8,7 @@ import { IconPhone, IconMail, IconBuilding, IconUsers, IconLand } from "@/compon
 import type { Quartier } from "@/lib/data/commune";
 import Image from "next/image";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Quartiers de Malika",
@@ -25,7 +25,7 @@ export default async function QuartiersPage() {
         subtitle="Une vie de proximité qui fait la richesse de la commune."
         crumbs={[{ label: "La Commune", href: "/la-commune" }, { label: "Quartiers" }]}
       />
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <div className="grid gap-6 md:grid-cols-2">
             {quartiers.map((q, i) => (
@@ -88,12 +88,12 @@ export default async function QuartiersPage() {
                     {(q.phone || q.email) && (
                       <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-100 pt-4 text-xs font-medium text-slate-600">
                         {q.phone && (
-                          <a href={`tel:${q.phone}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
+                          <a href={`tel:${q.phone}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-primary-600">
                             <IconPhone className="h-3.5 w-3.5" /> {q.phone}
                           </a>
                         )}
                         {q.email && (
-                          <a href={`mailto:${q.email}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
+                          <a href={`mailto:${q.email}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-primary-600">
                             <IconMail className="h-3.5 w-3.5" /> {q.email}
                           </a>
                         )}

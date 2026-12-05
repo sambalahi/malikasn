@@ -48,6 +48,10 @@ export const IconArrowUpRight = (p: IconProps) => (
   <Icon {...p}><path d="M7 17 17 7M8 7h9v9" /></Icon>
 );
 
+export const IconArrowUp = (p: IconProps) => (
+  <Icon {...p}><path d="M12 19V5M6 11l6-6 6 6" /></Icon>
+);
+
 export const IconArrowDown = (p: IconProps) => (
   <Icon {...p}><path d="M12 5v14M6 13l6 6 6-6" /></Icon>
 );
@@ -248,6 +252,10 @@ export const IconTarget = (p: IconProps) => (
   <Icon {...p}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></Icon>
 );
 
+export const IconSliders = (p: IconProps) => (
+  <Icon {...p}><path d="M3 6.5h2.5M3 12h2.5M3 17.5h2.5M18 6.5h2.5M18 12h2.5M18 17.5h2.5M3 3v1h18v3H3zM3 18h18v2H3z" /></Icon>
+);
+
 export const IconScale = (p: IconProps) => (
   <Icon {...p}><path d="M12 3v18M8 21h8M5 7h14" /><path d="m16 7 2-4 2 4-2 2Z" /><path d="M8 7 6 3 4 7l2 2Z" /><path d="M4 12c0 4 4 5 8 5s8-1 8-5" /></Icon>
 );
@@ -262,6 +270,10 @@ export const IconBot = (p: IconProps) => (
 
 export const IconSun = (p: IconProps) => (
   <Icon {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></Icon>
+);
+
+export const IconMoon = (p: IconProps) => (
+  <Icon {...p}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" /></Icon>
 );
 
 export const IconWater = (p: IconProps) => (
@@ -366,6 +378,14 @@ export const IconCheck = (p: IconProps) => (
 
 export const IconChevronLeft = (p: IconProps) => (
   <Icon {...p}><path d="m15 6-6 6 6 6" /></Icon>
+);
+
+export const IconPlay = (p: IconProps) => (
+  <Icon {...p}><path d="m8 5 11 7-11 7V5Z" /></Icon>
+);
+
+export const IconPause = (p: IconProps) => (
+  <Icon {...p}><path d="M9 5v14M15 5v14" /></Icon>
 );
 
 export const IconNetwork = (p: IconProps) => (

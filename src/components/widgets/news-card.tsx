@@ -29,8 +29,8 @@ export function NewsCard({ article, priority }: { article: Article; priority?: b
             {formatDate(article.date)}
           </span>
         </div>
-        <h3 className="text-lg font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-primary">
-          <Link href={`/actualites/${article.slug}`} className="after:absolute after:inset-0 hover:text-primary">
+        <h3 className="text-lg font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-primary-600">
+          <Link href={`/actualites/${article.slug}`} className="after:absolute after:inset-0 hover:text-primary-600">
             {article.title}
           </Link>
         </h3>
@@ -39,7 +39,7 @@ export function NewsCard({ article, priority }: { article: Article; priority?: b
         </p>
         <Link
           href={`/actualites/${article.slug}`}
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-all duration-200 hover:gap-2.5 hover:text-primary-700"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 transition-all duration-200 hover:gap-2.5 hover:text-primary-700"
         >
           Lire la suite
           <IconArrowRight className="h-4 w-4" />

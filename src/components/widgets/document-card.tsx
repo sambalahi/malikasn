@@ -11,7 +11,7 @@ export function DocumentCard({ doc }: { doc: DocumentItem }) {
     doc.category === "Budget"
       ? "primary"
       : doc.category === "Délibérations"
-        ? "blue"
+        ? "sunset"
         : doc.category === "Arrêtés"
           ? "accent"
           : "gray";
@@ -23,7 +23,7 @@ export function DocumentCard({ doc }: { doc: DocumentItem }) {
         <span className="text-xs font-medium text-slate-400">{doc.year}</span>
       </div>
       <div className="flex flex-1 items-start gap-3">
-        <span className="mt-0.5 shrink-0 rounded-lg bg-gradient-to-br from-primary-50 to-primary-100 p-2.5 text-primary transition-all duration-300 group-hover:from-primary group-hover:to-primary-600 group-hover:text-white">
+        <span className="mt-0.5 shrink-0 rounded-lg bg-gradient-to-br from-primary-50 to-primary-100 p-2.5 text-primary-600 transition-all duration-300 group-hover:from-primary group-hover:to-primary-600 group-hover:text-white">
           <IconDocument className="h-5 w-5" />
         </span>
         <div>
@@ -43,7 +43,7 @@ export function DocumentCard({ doc }: { doc: DocumentItem }) {
             href={doc.downloadUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-all hover:text-primary-700"
+            className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 transition-all hover:text-primary-700"
             aria-label={`Télécharger ${doc.title}`}
           >
             <IconDownload className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5" />
@@ -51,7 +51,8 @@ export function DocumentCard({ doc }: { doc: DocumentItem }) {
           </a>
         ) : (
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
-            Fichier à publier
+            <IconDocument className="h-3.5 w-3.5" />
+            Document officiel
           </span>
         )}
       </div>

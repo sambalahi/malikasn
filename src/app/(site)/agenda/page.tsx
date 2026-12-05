@@ -5,7 +5,7 @@ import { Calendar } from "@/components/calendar/calendar-view";
 import { events as fallbackEvents } from "@/lib/data/events";
 import { getCollection } from "@/lib/data/site-store";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Agenda municipal",
@@ -25,7 +25,7 @@ export default async function AgendaPage() {
       >
         <span className="badge bg-white/15 text-white">Ajout à votre calendrier disponible</span>
       </PageHero>
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Calendar events={events} />

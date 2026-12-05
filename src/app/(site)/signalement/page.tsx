@@ -28,7 +28,7 @@ export default function SignalementPage() {
         crumbs={[{ label: "Signaler un problème" }]}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_360px]">
           <Reveal>
             <SignalementForm />
@@ -43,7 +43,7 @@ export default function SignalementPage() {
                       {i < statusSteps.length - 1 && (
                         <span className="absolute left-[13px] top-7 h-full w-px bg-slate-200" />
                       )}
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-bold text-primary">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-bold text-primary-600">
                         {i + 1}
                       </span>
                       <span className="pt-1 text-sm font-medium text-slate-700">{s.label}</span>
@@ -71,7 +71,7 @@ export default function SignalementPage() {
                   En cas de danger immédiat (personnes ou biens), appelez les services d&apos;urgence
                   compétents. Ce portail ne remplace pas les numéros d&apos;urgence.
                 </p>
-                <a href="/contact" className="btn mt-4 w-full bg-white text-primary hover:bg-slate-50">
+                <a href="/contact" className="btn-white mt-4 w-full">
                   Contacter la mairie
                 </a>
               </div>

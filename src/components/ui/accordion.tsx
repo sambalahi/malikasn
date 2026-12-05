@@ -14,7 +14,7 @@ export function Accordion({
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm", className)}>
+    <div className={cn("overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-sm", className)}>
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -31,7 +31,7 @@ export function Accordion({
               <span
                 className={cn(
                   "font-semibold transition-colors duration-200",
-                  isOpen ? "text-primary" : "text-slate-800"
+                  isOpen ? "text-primary-600" : "text-slate-800"
                 )}
               >
                 {item.title}

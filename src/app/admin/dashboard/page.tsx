@@ -66,7 +66,7 @@ export default function DashboardPage() {
             href={s.href}
             className="card card-hover group flex items-center gap-4 p-5"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary group-hover:text-white">
               <s.icon className="h-6 w-6" />
             </span>
             <div>
@@ -88,7 +88,7 @@ export default function DashboardPage() {
         <div className="card p-6">
           <h2 className="flex items-center justify-between font-bold text-slate-900">
             Dernières demandes
-            <Link href="/admin/dossiers" className="flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-700">
+            <Link href="/admin/dossiers" className="flex items-center gap-1 text-sm font-semibold text-primary-600 hover:text-primary-700">
               Tout voir <IconArrowRight className="h-3.5 w-3.5" />
             </Link>
           </h2>
@@ -108,7 +108,7 @@ export default function DashboardPage() {
         <div className="card p-6">
           <h2 className="flex items-center justify-between font-bold text-slate-900">
             Derniers signalements
-            <Link href="/admin/dossiers" className="flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-700">
+            <Link href="/admin/dossiers" className="flex items-center gap-1 text-sm font-semibold text-primary-600 hover:text-primary-700">
               Tout voir <IconArrowRight className="h-3.5 w-3.5" />
             </Link>
           </h2>

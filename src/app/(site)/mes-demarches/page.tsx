@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default async function MesDemarchesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; demarche?: string }>;
 }) {
-  const { service } = await searchParams;
+  const { service, demarche } = await searchParams;
   return (
     <>
       <PageHero
@@ -23,10 +23,10 @@ export default async function MesDemarchesPage({
         crumbs={[{ label: "Mes démarches", href: "/demarches" }, { label: "Préparer une demande" }]}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
-            <DemandeForm preSelected={service} />
+            <DemandeForm preSelected={service} preSelectedDemarche={demarche} />
           </Reveal>
         </div>
       </section>

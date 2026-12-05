@@ -8,6 +8,7 @@ import {
   IconArrowRight,
   IconAuthority,
   IconBuilding,
+  IconCheckCircle,
   IconNetwork,
   IconUsers,
 } from "@/components/icons";
@@ -44,6 +45,18 @@ const rubrics = [
     icon: IconAuthority,
   },
   {
+    title: "Commissions",
+    desc: "Les commissions permanentes du Conseil municipal",
+    href: "/institution/commissions",
+    icon: IconCheckCircle,
+  },
+  {
+    title: "Commissions",
+    desc: "Les commissions permanentes du Conseil municipal",
+    href: "/institution/commissions",
+    icon: IconCheckCircle,
+  },
+  {
     title: "Organigramme",
     desc: "La structure organisationnelle de la municipalité, du Conseil au guichet.",
     href: "/institution/organigramme",
@@ -60,7 +73,7 @@ export default function InstitutionPage() {
         crumbs={[{ label: "Institution" }]}
       />
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section label="Institution" title="Découvrir l'organisation municipale" align="left" />
@@ -69,13 +82,13 @@ export default function InstitutionPage() {
             {rubrics.map((r, i) => (
               <Reveal key={r.href} delay={i * 70}>
                 <Link href={r.href} className="card card-hover group flex h-full items-start gap-5 p-8">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary group-hover:text-white">
                     <r.icon className="h-7 w-7" />
                   </span>
                   <div className="flex-1">
                     <h2 className="text-xl font-extrabold text-slate-900">{r.title}</h2>
                     <p className="mt-2 leading-relaxed text-slate-600">{r.desc}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-600">
                       En savoir plus
                       <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>

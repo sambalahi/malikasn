@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/section";
 import { OrgChartTree } from "@/components/institution/org-chart-tree";
 import { getOrgTree } from "@/lib/data/organigramme-store";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Organigramme",
@@ -24,7 +24,7 @@ export default async function OrganigrammePage() {
         crumbs={[{ label: "Institution", href: "/institution" }, { label: "Organigramme" }]}
       />
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section

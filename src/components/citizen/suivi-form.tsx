@@ -19,9 +19,9 @@ export interface TrackedRequest {
 
 const statusConfig: Record<
   string,
-  { label: string; tone: "gray" | "blue" | "amber" | "green" | "red" }
+  { label: string; tone: "gray" | "primary" | "amber" | "green" | "red" }
 > = {
-  RECU: { label: "Reçue", tone: "blue" },
+  RECU: { label: "Reçue", tone: "primary" },
   EN_COURS: { label: "En cours", tone: "amber" },
   A_COMPLETER: { label: "À compléter", tone: "gray" },
   VALIDEE: { label: "Validée", tone: "green" },
@@ -141,9 +141,9 @@ export function SuiviForm() {
             placeholder="Ex : MLK-2026-AB12"
             className="uppercase"
           />
-          <Button type="submit" disabled={loading} className="sm:self-end">
+          <Button type="submit" loading={loading} className="sm:self-end">
             <IconSearch className="h-4 w-4" />
-            {loading ? "Recherche…" : "Rechercher"}
+            Rechercher
           </Button>
         </div>
       </form>

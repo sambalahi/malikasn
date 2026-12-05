@@ -4,7 +4,7 @@ import type { Projet } from "@/lib/data/projets";
 import { Badge } from "@/components/ui/badge";
 import { IconArrowRight, IconMapPin } from "@/components/icons";
 
-const statusTone = { PLANIFIÉ: "blue", "EN COURS": "amber", ACHEVÉ: "green" } as const;
+const statusTone = { PLANIFIÉ: "primary", "EN COURS": "amber", ACHEVÉ: "green" } as const;
 
 export function ProjectCard({ projet }: { projet: Projet }) {
   return (
@@ -26,8 +26,8 @@ export function ProjectCard({ projet }: { projet: Projet }) {
           <Badge tone={statusTone[projet.status]}>{projet.status}</Badge>
           <span className="text-xs text-slate-400">{projet.category}</span>
         </div>
-        <h3 className="text-lg font-bold text-slate-900 transition-colors duration-200 group-hover:text-primary">
-          <Link href={`/projets/${projet.slug}`} className="hover:text-primary">
+        <h3 className="text-lg font-bold text-slate-900 transition-colors duration-200 group-hover:text-primary-600">
+          <Link href={`/projets/${projet.slug}`} className="hover:text-primary-600">
             {projet.title}
           </Link>
         </h3>
@@ -36,7 +36,7 @@ export function ProjectCard({ projet }: { projet: Projet }) {
         <div className="mt-4">
           <div className="mb-1.5 flex items-center justify-between text-xs">
             <span className="font-medium text-slate-500">Avancement</span>
-            <span className="font-bold text-primary">{projet.progress}%</span>
+            <span className="font-bold text-primary-600">{projet.progress}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-slate-100">
             <div
@@ -55,7 +55,7 @@ export function ProjectCard({ projet }: { projet: Projet }) {
           </span>
           <Link
             href={`/projets/${projet.slug}`}
-            className="group/link flex items-center gap-1 font-semibold text-primary transition-all hover:text-primary-700"
+            className="group/link flex items-center gap-1 font-semibold text-primary-600 transition-all hover:text-primary-700"
           >
             Détails
             <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />

@@ -13,6 +13,7 @@ export interface DocumentItem {
   fileSize: string;
   format: "PDF" | "DOC" | "XLS" | "ODT";
   downloadUrl: string;
+  image?: string;
 }
 
 export const documentCategories = [

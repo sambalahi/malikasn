@@ -67,7 +67,7 @@ export async function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-slate-800/60 bg-slate-950 text-slate-300">
+    <footer className="relative overflow-hidden border-t border-slate-800/60 bg-night-950 text-night-300">
       {/* Dégradé décoratif supérieur */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       <div className="pointer-events-none absolute -left-32 -top-48 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
@@ -77,11 +77,11 @@ export async function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <Logo variant="light" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-night-400">
               {cfg.descriptionShort}
             </p>
             <div className="mt-6 space-y-3 text-sm">
-              <p className="group flex items-start gap-3 text-slate-400">
+              <p className="group flex items-start gap-3 text-night-400">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-primary-300 transition-colors group-hover:bg-primary/20 group-hover:text-white">
                   <IconMapPin className="h-4 w-4" />
                 </span>
@@ -91,14 +91,14 @@ export async function Footer() {
                 </span>
               </p>
               {cfg.telephone.map((t) => (
-                <p key={t} className="group flex items-center gap-3 text-slate-400">
+                <p key={t} className="group flex items-center gap-3 text-night-400">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-primary-300 transition-colors group-hover:bg-primary/20 group-hover:text-white">
                     <IconPhone className="h-4 w-4" />
                   </span>
                   {t}
                 </p>
               ))}
-              <p className="group flex items-center gap-3 text-slate-400">
+              <p className="group flex items-center gap-3 text-night-400">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-primary-300 transition-colors group-hover:bg-primary/20 group-hover:text-white">
                   <IconMail className="h-4 w-4" />
                 </span>
@@ -115,7 +115,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${r.label} — Commune de Malika`}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white hover:shadow-glow-primary"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-night-300 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white hover:shadow-glow-primary"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -136,7 +136,7 @@ export async function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="group flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-white"
+                        className="group flex items-center gap-1.5 text-sm text-night-400 transition-colors hover:text-white"
                       >
                         <span className="h-1 w-1 rounded-full bg-primary-600 opacity-0 transition-all duration-300 group-hover:opacity-100" />
                         {link.label}
@@ -151,7 +151,7 @@ export async function Footer() {
       </div>
 
       <div className="relative border-t border-slate-800/60">
-        <div className="container-site flex flex-col items-center justify-between gap-4 py-6 text-xs text-slate-500 sm:flex-row">
+        <div className="container-site flex flex-col items-center justify-between gap-4 py-6 text-xs text-night-400 sm:flex-row">
           <p>
             © {new Date().getFullYear()} Commune de Malika — Portail officiel ·{" "}
             <span className="italic">Malika, au service de la population</span>

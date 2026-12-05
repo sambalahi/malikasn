@@ -49,7 +49,7 @@ export const articles: Article[] = [
 <li>Accéder aux documents et délibérations.</li>
 </ul>
 
-<p>L'ensemble des espaces du portail sera enrichi au fil de l'année par les services communaux, pour un service public toujours plus accessible au plus grand nombre.</p>
+<p>L'ensemble des espaces du portail est enrichi au fil de l'année par les services communaux, pour un service public toujours plus accessible au plus grand nombre.</p>
 `,
     category: "Commune",
     image: "/images/portail-numerique.jpg",
@@ -86,7 +86,7 @@ export const articles: Article[] = [
 <p>La jeunesse constitue une priorité pour la municipalité. Des programmes de formation professionnelle et d'accompagnement à l'entrepreneuriat sont déployés, en lien avec les partenaires et organisations de jeunesse.</p>
 
 <h2>Comment participer ?</h2>
-<p>Les inscriptions et les informations pratiques seront communiquées par les services de la jeunesse et par le portail malika.sn. Restez informés via la rubrique jeunesse et les annonces municipales.</p>
+<p>Les inscriptions et les informations pratiques sont communiquées par les services de la jeunesse et par le portail malika.sn. Restez informés via la rubrique jeunesse et les annonces municipales.</p>
 
 <p>Pour toute information sur les programmes en cours, adressez-vous au service de la jeunesse de la mairie ou suivez les annonces publiées régulièrement sur le portail.</p>
 `,
@@ -105,7 +105,7 @@ export const articles: Article[] = [
 <p>Des travaux d'aménagement et de réfection de la voirie sont en cours ou programmés dans plusieurs secteurs de la commune.</p>
 
 <h2>Informations pratiques</h2>
-<p>Les riverains concernés seront informés en amont par voie d'affichage et par les canaux de la commune. Pendant la durée des travaux, des déviations peuvent être mises en place. La circulation sera rétablie dès la fin des opérations.</p>
+<p>Les riverains concernés sont informés en amont par voie d'affichage et par les canaux de la commune. Pendant la durée des travaux, des déviations peuvent être mises en place. La circulation est rétablie à la fin des opérations.</p>
 
 <p>Les annonces officielles et les avis de travaux sont également affichés dans les quartiers concernés ainsi que sur les panneaux de la mairie.</p>
 `,
@@ -124,7 +124,7 @@ export const articles: Article[] = [
 <p>La commune de Malika regorge de talents culturels. Les artistes locaux et les associations préparent des moments forts qui mettent en valeur le patrimoine culturel du territoire.</p>
 
 <h2>Soutien à la création locale</h2>
-<p>La municipalité encourage les initiatives culturelles et l'expression artistique. Un calendrier des rendez-vous culturels sera publié dans l'agenda municipal.</p>
+<p>La municipalité encourage les initiatives culturelles et l'expression artistique. Le calendrier des rendez-vous culturels est consultable dans l'agenda municipal.</p>
 `,
     category: "Culture",
     image: "/images/culture.jpg",
@@ -172,7 +172,7 @@ export const articles: Article[] = [
     excerpt:
       "Améliorer l'accès aux soins de proximité constitue un engagement fort de la municipalité.",
     content: `
-<p>L'accès à la santé de proximité est une priorité pour la commune. Des actions de sensibilisation et d'amélioration des conditions d'accès aux soins sont engagées avec les postes de santé du territoire. Les campagnes et journées d'action seront annoncées sur ce portail.</p>
+<p>L'accès à la santé de proximité est une priorité pour la commune. Des actions de sensibilisation et d'amélioration des conditions d'accès aux soins sont engagées avec les postes de santé du territoire. Les campagnes et journées d'action sont annoncées sur ce portail.</p>
 `,
     category: "Santé",
     image: "/images/sante.jpg",
@@ -189,7 +189,7 @@ export const articles: Article[] = [
 <p>Le sport joue un rôle essentiel dans la cohésion sociale et l'occupation de la jeunesse. Un tournoi de football inter-quartiers est organisé à l'initiative de la commune et des comités sportifs locaux.</p>
 
 <h2>Calendrier et inscriptions</h2>
-<p>Les dates, horaires et lieux des matchs seront communiqués par les comités organisateurs et le service des sports de la mairie.</p>
+<p>Les dates, horaires et lieux des matchs sont communiqués par les comités organisateurs et le service des sports de la mairie.</p>
 `,
     category: "Sport",
     image: "/images/football.jpg",

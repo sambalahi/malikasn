@@ -25,13 +25,13 @@ export default function ChiffresClesPage() {
         subtitle="Les repères essentiels pour comprendre le territoire de la commune."
         crumbs={[{ label: "La Commune", href: "/la-commune" }, { label: "Données clés" }]}
       />
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.map((d, i) => (
               <Reveal key={d.label} delay={i * 60}>
                 <div className="card p-8 text-center">
-                  <p className="break-words text-3xl font-extrabold text-primary">{d.value}</p>
+                  <p className="break-words text-3xl font-extrabold text-primary-600">{d.value}</p>
                   <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-slate-500">
                     {d.label}
                   </p>

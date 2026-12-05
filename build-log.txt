@@ -1,0 +1,20 @@
+   Ôû▓ Next.js 15.5.25
+   - Environments: .env.local, .env
+
+   Creating an optimized production build ...
+ Ô£ô Compiled successfully in 66s
+   Linting and checking validity of types ...
+Failed to compile.
+
+.next-dev/types/app/(site)/page.ts:30:4
+Type error: Type 'typeof import("C:/Users/samba/Documents/Malika.sn/src/app/(site)/page")' does not satisfy the constraint '{ default: Function; config?: {} | undefined; generateStaticParams?: Function | undefined; revalidate?: false | 60 | undefined; dynamic?: "auto" | "force-dynamic" | "error" | "force-static" | undefined; ... 9 more ...; experimental_ppr?: boolean | undefined; }'.
+  Property 'default' is missing in type 'typeof import("C:/Users/samba/Documents/Malika.sn/src/app/(site)/page")' but required in type '{ default: Function; config?: {} | undefined; generateStaticParams?: Function | undefined; revalidate?: false | 60 | undefined; dynamic?: "auto" | "force-dynamic" | "error" | "force-static" | undefined; ... 9 more ...; experimental_ppr?: boolean | undefined; }'.
+
+  28 |   experimental_ppr?: boolean
+  29 |   
+> 30 | }, TEntry, ''>>()
+     |    ^
+  31 |
+  32 |
+  33 | // Check the prop type of the entry function
+Next.js build worker exited with code: 1 and signal: null

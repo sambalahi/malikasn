@@ -44,7 +44,7 @@ function LinesTable({
   const totalRate = rate(totalRealise, total);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="rounded-2xl border border-slate-200 bg-surface shadow-sm">
       <div className="flex items-center justify-between gap-4 border-b border-slate-100 px-5 py-4">
         <h3 className="font-extrabold text-slate-900">{DIRECTION_LABELS[direction]}</h3>
         <p className="text-sm text-slate-500">
@@ -105,16 +105,43 @@ export default async function BudgetPage() {
         subtitle="Prévisions et exécutions budgétaires par chapitre, publiées par la municipalité de Malika."
         crumbs={[{ label: "Transparence", href: "/transparence" }, { label: "Budget communal" }]}
       />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           {years.length === 0 ? (
             <Reveal>
-              <div className="rounded-2xl border border-dashed border-slate-300 p-16 text-center">
-                <p className="text-lg font-semibold text-slate-700">Information à venir</p>
-                <p className="mx-auto mt-2 max-w-xl text-sm text-slate-500">
-                  Les tableaux du budget communal seront publiés ici dès leur validation par le
-                  Conseil municipal. La commune s&apos;engage à présenter des chiffres officiels et
-                  vérifiables.
+              <div className="card p-8 sm:p-10">
+                <h2 className="text-xl font-extrabold text-slate-900">
+                  Le budget communal de Malika
+                </h2>
+                <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">
+                  Le budget communal est voted par le Conseil municipal et ejecutado par la
+                  municipalité. Les documents budgétaires — budget primitif, budget rectificatif et
+                  compte administratif — sont versés au fonds documentaire de la commune et
+                  consultables au Secrétariat général.
+                </p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-xl bg-slate-50 p-5">
+                    <p className="text-sm font-bold text-slate-900">Fonctionnement</p>
+                    <p className="mt-1.5 text-sm text-slate-600">
+                      Dépenses courantes de la commune : personnel, services, entretien, aide
+                      sociale et fonctionnement des équipements publics.
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 p-5">
+                    <p className="text-sm font-bold text-slate-900">Investissement</p>
+                    <p className="mt-1.5 text-sm text-slate-600">
+                      Programmes d&apos;aménagement, voirie, éclairage public, constructions et
+                      rénovation des infrastructures du territoire.
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-6 text-sm text-slate-500">
+                  Pour toute demande relative au budget communal, adressez-vous au Secrétariat
+                  général de la mairie ou utilisez la rubrique{" "}
+                  <a href="/transparence/documents" className="font-semibold text-primary-600 underline">
+                    documents officiels
+                  </a>
+                  .
                 </p>
               </div>
             </Reveal>
@@ -126,7 +153,7 @@ export default async function BudgetPage() {
                   <div key={year}>
                     <div className="mb-4 flex items-center gap-3">
                       <h2 className="text-2xl font-extrabold text-slate-900">Année {year}</h2>
-                      <span className="badge bg-primary-50 text-primary">Budget primitif</span>
+                      <span className="badge bg-primary-50 text-primary-600">Budget primitif</span>
                     </div>
                     <div className="grid gap-6 lg:grid-cols-2">
                       {(["FONCTIONNEMENT", "INVESTISSEMENT"] as const).map((section) => (
@@ -161,9 +188,9 @@ export default async function BudgetPage() {
           )}
 
           <Alert variant="info" className="mt-10">
-            Chiffres publiés à titre indicatif et conformes aux actes budgétaires de la commune.
-            Une version consolidée (budget primitif, budget rectificatif, compte administratif)
-            est disponible auprès du Secrétariat général.
+            Le budget communal est adopté par le Conseil municipal. Une version consolidée (budget
+            primitif, budget rectificatif, compte administratif) est disponible auprès du
+            Secrétariat général de la mairie.
           </Alert>
         </div>
       </section>

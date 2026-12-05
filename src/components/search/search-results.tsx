@@ -3,29 +3,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { IconArrowRight, IconSearch } from "@/components/icons";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { SearchResult } from "@/app/api/search/route";
 
-const typeTone: Record<string, string> = {
-  Service: "bg-sky-50 text-sky-700 ring-sky-100",
-  Démarche: "bg-purple-50 text-purple-700 ring-purple-100",
-  Actualité: "bg-emerald-50 text-emerald-700 ring-emerald-100",
-  Projet: "bg-amber-50 text-amber-700 ring-amber-100",
-  Document: "bg-slate-100 text-slate-700 ring-slate-200",
-  Événement: "bg-rose-50 text-rose-700 ring-rose-100",
-  Page: "bg-primary-50 text-primary ring-primary-100",
+const typeTone: Record<string, BadgeTone> = {
+  Service: "primary",
+  Démarche: "accent",
+  Actualité: "green",
+  Projet: "amber",
+  Document: "gray",
+  Événement: "sunset",
+  "Événement phare": "sunset",
+  "Ancien maire": "accent",
+  Alerte: "red",
+  Page: "gray",
 };
-
-const STATIC_PAGES: SearchResult[] = [
-  { title: "État civil", type: "Page", href: "/services" },
-  { title: "Signaler un problème", type: "Page", href: "/signalement" },
-  { title: "Mes démarches", type: "Page", href: "/demarches" },
-  { title: "Transparence", type: "Page", href: "/transparence" },
-  { title: "Budget et prévisions", type: "Page", href: "/transparence/budget" },
-  { title: "La Commune", type: "Page", href: "/la-commune" },
-  { title: "Agenda municipal", type: "Page", href: "/agenda" },
-  { title: "Les projets", type: "Page", href: "/projets" },
-  { title: "Contact", type: "Page", href: "/contact" },
-];
 
 function normalize(s: string): string {
   return s
@@ -33,7 +26,6 @@ function normalize(s: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 }
-const contains = (h: string, n: string) => normalize(h).includes(n);
 
 export function SearchResults({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
@@ -60,12 +52,7 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
       });
       if (!controller.signal.aborted && res.ok) {
         const body = (await res.json()) as { ok?: boolean; data?: SearchResult[] };
-        const db = body.data ?? [];
-        const pages = STATIC_PAGES.filter(
-          (p) =>
-            contains(p.title, nq) && !db.some((r) => r.href === p.href && r.title === p.title)
-        );
-        setResults([...db, ...pages]);
+        setResults(body.data ?? []);
         setSearchedQuery(q);
       }
     } catch {
@@ -101,7 +88,7 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
       <form
         role="search"
         onSubmit={(e) => e.preventDefault()}
-        className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 shadow-sm transition-all duration-300 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 focus-within:shadow-sm"
+        className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-surface px-4 shadow-sm transition-all duration-300 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 focus-within:shadow-sm"
       >
         <IconSearch className="h-5 w-5 shrink-0 text-slate-400" />
         <input
@@ -120,7 +107,7 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
         </Link>
       </form>
 
-      <div className="mt-8">
+      <div className="mt-8" role="status" aria-live="polite">
         {showPrompt ? (
           <p className="text-center text-slate-500">
             Saisissez au moins 2 caractères pour afficher des résultats.
@@ -135,13 +122,11 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
             <p className="text-sm text-slate-500">Recherche en cours…</p>
           </div>
         ) : empty ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-            <p className="font-semibold text-slate-700">Aucun résultat</p>
-            <p className="mt-1 text-sm text-slate-500">
-              Aucun résultat pour « {searchedQuery} ». Essayez un autre terme ou explorez les
-              rubriques du portail.
-            </p>
-          </div>
+          <EmptyState
+            icon={<IconSearch className="h-6 w-6" />}
+            title="Aucun résultat"
+            description={`Aucun résultat pour « ${searchedQuery} ». Essayez un autre terme ou explorez les rubriques du portail.`}
+          />
         ) : (
           <>
             <p className="text-sm text-slate-500">
@@ -156,16 +141,14 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
                     className="card card-hover group flex items-center justify-between gap-4 p-5"
                   >
                     <div className="flex items-center gap-4">
-                      <span
-                        className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold uppercase ring-1 ring-inset ${typeTone[r.type] ?? "bg-slate-100 text-slate-700 ring-slate-200"}`}
-                      >
+                      <Badge tone={typeTone[r.type] ?? "gray"} className="shrink-0 uppercase">
                         {r.type}
-                      </span>
-                      <span className="font-semibold text-slate-800 transition-colors group-hover:text-primary">
+                      </Badge>
+                      <span className="font-semibold text-slate-800 transition-colors group-hover:text-primary-600">
                         {r.title}
                       </span>
                     </div>
-                    <IconArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                    <IconArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-primary-600" />
                   </Link>
                 </li>
               ))}

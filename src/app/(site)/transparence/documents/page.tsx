@@ -6,7 +6,7 @@ import { getCollection } from "@/lib/data/site-store";
 import { DocumentCard } from "@/components/widgets/document-card";
 import { Alert } from "@/components/ui/alert";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Documents officiels",
@@ -24,7 +24,7 @@ export default async function DocumentsPage() {
         subtitle="Le fonds documentaire administratif de la commune de Malika."
         crumbs={[{ label: "Transparence", href: "/transparence" }, { label: "Documents" }]}
       />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {documents.map((d) => (
@@ -32,8 +32,8 @@ export default async function DocumentsPage() {
             ))}
           </div>
           <Alert variant="info" className="mt-10">
-            Le fonds documentaire est enrichi au fur et à mesure de la publication des actes
-            officiels (budgets, délibérations, arrêtés, rapports).
+            Le fonds documentaire rassemble les budgets, délibérations, arrêtés et rapports officiels
+            de la commune de Malika.
           </Alert>
         </div>
       </section>

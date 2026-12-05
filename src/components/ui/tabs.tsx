@@ -17,7 +17,7 @@ export function Tabs({
     <div className={className}>
       <div
         role="tablist"
-        className="relative flex gap-1 overflow-x-auto rounded-full border border-slate-200 bg-white p-1 shadow-sm"
+        className="relative flex gap-1 overflow-x-auto rounded-full border border-slate-200 bg-surface p-1 shadow-sm"
       >
         {tabs.map((t) => (
           <button

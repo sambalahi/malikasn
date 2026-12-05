@@ -15,11 +15,21 @@ export function Reveal({
   direction?: "up" | "left" | "right" | "none";
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const rect = el.getBoundingClientRect();
+      const inViewport = rect.top < window.innerHeight;
+      if (!inViewport) {
+        setVisible(false);
+      }
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,6 +40,7 @@ export function Reveal({
       { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
     observer.observe(el);
+    setReady(true);
     return () => observer.disconnect();
   }, []);
 
@@ -40,16 +51,18 @@ export function Reveal({
     none: "scale(0.96)",
   };
 
+  const hidden = ready && !visible;
+
   return (
     <div
       ref={ref}
       className={cn("will-change-transform", className)}
       style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0) translateX(0) scale(1)" : hiddenTransform[direction],
-        filter: visible ? "blur(0)" : "blur(4px)",
-        transition:
-          "opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s cubic-bezier(0.22, 1, 0.36, 1)",
+        opacity: hidden ? 0 : 1,
+        transform: hidden ? hiddenTransform[direction] : "translateY(0) translateX(0) scale(1)",
+        transitionProperty: ready ? "opacity, transform" : "none",
+        transitionDuration: ready ? "0.8s" : "0s",
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
         transitionDelay: `${delay}ms`,
       }}
     >

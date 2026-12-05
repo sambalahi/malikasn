@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/widgets/reveal";
-import { Alert } from "@/components/ui/alert";
 import { Section } from "@/components/ui/section";
 import { OfficialCard } from "@/components/institution/official-card";
 import { adjoints } from "@/lib/data/institution";
@@ -22,13 +21,13 @@ export default function AdjointsPage() {
         crumbs={[{ label: "Institution", href: "/institution" }, { label: "Les adjoints au Maire" }]}
       />
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section
               label="L'équipe exécutive"
               title="Les adjoints et leurs délégations"
-              subtitle="Les délégations ci-dessous reprennent les grands domaines de la vie communale. La répartition officielle sera confirmée par la municipalité."
+              subtitle="Les délégations ci-dessous reprennent les grands domaines de la vie communale, pour une action de proximité au service des habitants."
             />
           </Reveal>
 
@@ -52,13 +51,6 @@ export default function AdjointsPage() {
                 </p>
               </div>
             </div>
-          </Reveal>
-
-          <Reveal className="mt-6">
-            <Alert variant="info">
-              Les photographies et identités officielles des adjoints au Maire seront publiées par
-              la municipalité. Les fiches sont prêtes à les accueillir dès réception des éléments.
-            </Alert>
           </Reveal>
         </div>
       </section>

@@ -17,7 +17,7 @@ export default function MotDuMairePage() {
         subtitle="La parole de l'édile et l'engagement de l'équipe municipale au service de la population."
         crumbs={[{ label: "La Commune", href: "/la-commune" }, { label: "Mot du Maire" }]}
       />
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-12 lg:grid-cols-[1.5fr_1fr]">
           <Reveal>
             <div className="space-y-5 text-[17px] leading-relaxed text-slate-600">
@@ -59,7 +59,7 @@ export default function MotDuMairePage() {
                   L&apos;équipe municipale au service de la population
                 </p>
                 <p className="mt-1 text-xs uppercase tracking-wider text-slate-400">
-                  Ville de Malika
+                  Commune de Malika
                 </p>
               </div>
             </div>

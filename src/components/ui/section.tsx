@@ -20,7 +20,7 @@ export function Section({
       {label && (
         <p
           className={cn(
-            "inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary",
+            "inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary-600",
             centered && "justify-center"
           )}
         >

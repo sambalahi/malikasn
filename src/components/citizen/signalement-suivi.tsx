@@ -19,11 +19,11 @@ interface TrackedSignal {
 
 const statusConfig: Record<
   string,
-  { label: string; tone: "gray" | "blue" | "amber" | "green" }
+  { label: string; tone: "gray" | "primary" | "amber" | "green" }
 > = {
-  RECU: { label: "Reçu", tone: "blue" },
+  RECU: { label: "Reçu", tone: "primary" },
   EN_COURS_ANALYSE: { label: "En cours d'analyse", tone: "amber" },
-  TRANSMIS_SERVICE: { label: "Transmis au service", tone: "blue" },
+  TRANSMIS_SERVICE: { label: "Transmis au service", tone: "primary" },
   EN_INTERVENTION: { label: "En intervention", tone: "amber" },
   RESOLU: { label: "Résolu", tone: "green" },
 };
@@ -69,7 +69,7 @@ function findLocalSignal(q: string): TrackedSignal | null {
     const rec = list.find((s) => s.trackingCode.toLowerCase() === q);
     if (!rec) return null;
     const status = rec.status ?? "RECU";
-    const st = statusConfig[status] ?? { label: status, tone: "blue" as const };
+    const st = statusConfig[status] ?? { label: status, tone: "primary" as const };
     return {
       trackingCode: rec.trackingCode,
       category: rec.category,
@@ -107,7 +107,7 @@ export function SignalementSuivi() {
           | { trackingCode: string; category: string; location: string; status: string; createdAt: string }
           | undefined;
         if (row) {
-          const st = statusConfig[row.status] ?? { label: row.status, tone: "blue" as const };
+          const st = statusConfig[row.status] ?? { label: row.status, tone: "primary" as const };
           setResult({
             trackingCode: row.trackingCode,
             category: row.category,
@@ -137,13 +137,13 @@ export function SignalementSuivi() {
   };
 
   const tone = (status: string) =>
-    statusConfig[status]?.tone ?? (status === "RESOLU" ? "green" : "blue");
+    statusConfig[status]?.tone ?? (status === "RESOLU" ? "green" : "primary");
 
   return (
     <div className="mx-auto max-w-3xl">
       <form onSubmit={search} className="card p-6 sm:p-8">
         <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
-          <IconAlertTriangle className="h-5 w-5 text-accent" />
+          <IconAlertTriangle className="h-5 w-5 text-accent-700" />
           Suivre mon signalement
         </h2>
         <p className="mt-1 text-sm text-slate-500">
@@ -158,9 +158,9 @@ export function SignalementSuivi() {
             placeholder="Ex : SIG-2026-001A"
             className="uppercase"
           />
-          <Button type="submit" disabled={loading} className="sm:self-end">
+          <Button type="submit" loading={loading} className="sm:self-end">
             <IconSearch className="h-4 w-4" />
-            {loading ? "Recherche…" : "Rechercher"}
+            Rechercher
           </Button>
         </div>
       </form>

@@ -4,7 +4,7 @@ export function Quote({ children, className }: { children: React.ReactNode; clas
   return (
     <blockquote
       className={cn(
-        "relative rounded-2xl border-l-4 border-accent bg-primary-50/60 p-6 text-xl font-bold leading-relaxed text-primary-900",
+        "relative rounded-2xl border-l-4 border-accent bg-primary-50/60 p-6 text-xl font-bold leading-relaxed text-primary-700",
         className
       )}
     >

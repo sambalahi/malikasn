@@ -3,7 +3,7 @@ import { hash } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { requireSuper } from "@/lib/admin-context";
 import { writeAudit, clientIp } from "@/lib/audit";
-import { SERVICE_CATALOG } from "@/lib/rbac";
+import { SERVICE_CATALOG, type Permission } from "@/lib/rbac";
 
 const ALLOWED_ROLES = ["SUPER_ADMIN", "SERVICE_ADMIN", "EDITEUR"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -37,11 +37,17 @@ export async function GET(req: Request) {
       role: true,
       service: true,
       department: true,
+      permissions: true,
       active: true,
       lastLoginAt: true,
       createdAt: true,
     },
   });
+
+  const parsedUsers = users.map((u) => ({
+    ...u,
+    permissions: u.permissions ? JSON.parse(u.permissions) : undefined,
+  }));
 
   void writeAudit({
     action: "USERS_LIST",
@@ -51,7 +57,7 @@ export async function GET(req: Request) {
     userId: ctx.user.id,
     ip: clientIp(req),
   });
-  return NextResponse.json({ ok: true, data: users });
+  return NextResponse.json({ ok: true, data: parsedUsers });
 }
 
 export async function POST(req: Request) {
@@ -74,6 +80,15 @@ export async function POST(req: Request) {
   const department = String(body.department ?? "").trim() || undefined;
   const password = String(body.password ?? "");
   const active = body.active !== false;
+
+  let permissions: Permission[] | undefined;
+  const permissionsRaw = body.permissions;
+  if (Array.isArray(permissionsRaw)) {
+    permissions = permissionsRaw.filter(
+      (p): p is Permission =>
+        !!p && typeof p.module === "string" && Array.isArray(p.actions),
+    );
+  }
 
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: "Adresse email invalide." }, { status: 422 });
@@ -109,6 +124,7 @@ export async function POST(req: Request) {
       role,
       service,
       department,
+      permissions: permissions ? JSON.stringify(permissions) : null,
       firstName,
       lastName,
       active,
@@ -173,6 +189,20 @@ export async function PATCH(req: Request) {
   const active = body.active !== undefined ? Boolean(body.active) : target.active;
   const password = body.password !== undefined ? String(body.password) : "";
 
+  let permissions: Permission[] | undefined;
+  if (body.permissions !== undefined) {
+    if (Array.isArray(body.permissions)) {
+      permissions = body.permissions.filter(
+        (p): p is Permission =>
+          !!p && typeof p.module === "string" && Array.isArray(p.actions),
+      );
+    } else {
+      permissions = target.permissions ? (JSON.parse(target.permissions) as Permission[]) : undefined;
+    }
+  } else {
+    permissions = target.permissions ? (JSON.parse(target.permissions) as Permission[]) : undefined;
+  }
+
   if (!firstName || !lastName) {
     return NextResponse.json({ ok: false, error: "Le prénom et le nom sont requis." }, { status: 422 });
   }
@@ -190,6 +220,7 @@ export async function PATCH(req: Request) {
     role: selectedRole,
     service,
     department,
+    permissions: permissions ? JSON.stringify(permissions) : undefined,
     active,
   };
   if (password) data.passwordHash = await hash(password, 10);

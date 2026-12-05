@@ -1,4 +1,4 @@
-const CACHE_NAME = "malika-portail-v3";
+const CACHE_NAME = "malika-portail-v4";
 const PRECACHE = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -72,4 +72,22 @@ self.addEventListener("fetch", (event) => {
   } else {
     event.respondWith(cacheFirst(event));
   }
+});
+
+// Notifications système (alertes municipales) : au clic, on ouvre la page cible.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/";
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ("focus" in client) {
+          if ("navigate" in client) client.navigate(url).catch(() => {});
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(url);
+    })
+  );
 });

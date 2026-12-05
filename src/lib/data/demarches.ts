@@ -24,6 +24,7 @@ export interface Demarche {
   email: string;
   department: string;
   location: string;
+  image?: string;
 }
 
 export function getServiceById(id: string): ServiceCat | undefined {
@@ -176,6 +177,50 @@ export const demarches: Demarche[] = [
     email,
     department: "Service d'État civil",
     location: "Mairie de Malika — Service d'État civil",
+  },
+  {
+    slug: "intervention-voirie",
+    title: "Signaler un problème sur la voirie",
+    summary:
+      "Nids de poule, éclairage public défectueux, caniveaux bouchés, signalisation dégradée ou tout autre problème sur les rues de la commune.",
+    steps: [
+      "Décrivez précisément le problème et localisez-le (rue, quartier, repère).",
+      "Joignez une photo si vous en avez une (facultatif mais recommandé).",
+      "Déposez votre signalement en ligne ou au guichet du Service Technique.",
+      "Le service traite votre signalement et vous informe de la suite donnée.",
+    ],
+    requiredDocuments: [
+      "Description précise du problème et de sa localisation",
+      "Photo du problème (recommandée, facultative)",
+      "Pièce d'identité (facultative, pour le suivi)",
+    ],
+    cost: "Gratuit pour un signalement de voirie.",
+    timeline: "Signalement transmis au Service Technique sous 48 h ; intervention programmée selon l'urgence et les moyens disponibles.",
+    serviceId: "voirie",
+    phone,
+    email,
+    department: "Service Technique Municipal",
+    location: "Mairie de Malika — Service Technique",
+  },
+  {
+    slug: "autre-demande",
+    title: "Autre demande ou renseignement",
+    summary:
+      "Démarche non listée sur le portail, demande d'information générale ou saisine du guichet unique de la mairie.",
+    steps: [
+      "Précisez l'objet de votre demande ou le renseignement recherché.",
+      "Indiquez vos coordonnées pour recevoir une réponse.",
+      "Déposez votre demande en ligne ou au guichet unique de la mairie.",
+      "Un agent vous oriente vers le service compétent et vous donne une réponse.",
+    ],
+    requiredDocuments: ["Pièce d'identité (recommandée)", "Tout document utile à votre demande (selon le cas)"],
+    cost: "Gratuit (renseignement). Selon la grille communale si une prestation s'ensuit.",
+    timeline: "Accusé de réception sous 48 h ; réponse sous 5 à 10 jours ouvrés.",
+    serviceId: "autres",
+    phone,
+    email,
+    department: "Guichet unique",
+    location: "Mairie de Malika — Guichet unique",
   },
   {
     slug: "bail-communal",

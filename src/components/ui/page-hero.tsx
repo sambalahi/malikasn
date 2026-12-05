@@ -112,7 +112,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
     <nav aria-label="Fil d'Ariane" className="container-site py-4">
       <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-500">
         <li>
-          <Link href="/" className="hover:text-primary">
+          <Link href="/" className="hover:text-primary-600">
             Accueil
           </Link>
         </li>
@@ -120,7 +120,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           <li key={i} className="flex items-center gap-1.5">
             <IconChevronRight className="h-3 w-3 text-slate-400" />
             {c.href ? (
-              <Link href={c.href} className="hover:text-primary">
+              <Link href={c.href} className="hover:text-primary-600">
                 {c.label}
               </Link>
             ) : (

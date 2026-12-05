@@ -48,7 +48,7 @@ export default function PolitiqueCookiesPage() {
         <span className="badge bg-white/15 text-white">Aucun tracker tiers</span>
       </PageHero>
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site max-w-3xl space-y-6">
           <Reveal>
             <p className="leading-relaxed text-slate-600">
@@ -66,11 +66,11 @@ export default function PolitiqueCookiesPage() {
                 <div key={item.title} className="card p-6">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                      <IconSettings className="h-5 w-5 text-primary" />
+                      <IconSettings className="h-5 w-5 text-primary-600" />
                       {item.title}
                     </h3>
                     {item.alwaysOn ? (
-                      <span className="badge bg-green-50 text-green-700">Toujours actif</span>
+                      <span className="badge bg-emerald-50 text-emerald-700">Toujours actif</span>
                     ) : (
                       <span className="badge bg-slate-100 text-slate-600">Non utilisé</span>
                     )}
@@ -84,12 +84,12 @@ export default function PolitiqueCookiesPage() {
           <Reveal>
             <div className="rounded-2xl bg-slate-50 p-5 text-sm text-slate-600">
               <p className="flex items-start gap-2">
-                <IconCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
+                <IconCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span>
                   Aucune donnée de navigation n&apos;est transmise à des prestataires publicitaires ou
                   d&apos;analyse. Le fournisseur de cartographie (OpenStreetMap) ne reçoit que la demande
                   d&apos;affichage des tuiles. Voir également la{" "}
-                  <Link href="/politique-de-confidentialite" className="font-semibold text-primary underline">
+                  <Link href="/politique-de-confidentialite" className="font-semibold text-primary-600 underline">
                     politique de confidentialité
                   </Link>
                   .

@@ -10,7 +10,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-slate-100/80 bg-white shadow-card transition-all duration-300 ease-out",
+        "rounded-2xl border border-slate-100/80 bg-surface shadow-card transition-all duration-300 ease-out",
         hover && "hover:-translate-y-1.5 hover:border-slate-200/60 hover:shadow-card-hover",
         className
       )}

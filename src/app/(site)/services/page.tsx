@@ -10,7 +10,7 @@ import { getCollection } from "@/lib/data/site-store";
 import { Badge } from "@/components/ui/badge";
 import { IconArrowRight, IconSearch, IconUserCheck } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Services aux citoyens",
@@ -35,7 +35,7 @@ export default async function ServicesPage() {
         <span className="badge badge-accent">Nouveau : démarches disponibles en ligne</span>
       </PageHero>
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section label="Les plus consultés" title="Services populaires" align="left" />
@@ -54,7 +54,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-16">
+      <section className="bg-slate-50 py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section label="Tous les services" title="L'annuaire des services municipaux" align="left" />
@@ -69,7 +69,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-primary to-primary-700 p-10 text-white lg:p-14">
             <div className="grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
@@ -82,11 +82,11 @@ export default async function ServicesPage() {
                   situation, ou contactez l&apos;assistant municipal Malika.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/demarches" className="btn bg-accent text-white hover:bg-accent-600">
+                  <Link href="/demarches" className="btn-accent">
                     <IconSearch className="h-4 w-4" />
                     Trouver une démarche
                   </Link>
-                  <a href="/contact" className="btn border border-white/30 bg-white/10 text-white hover:bg-white/20">
+                  <a href="/contact" className="btn-glass">
                     Contacter la mairie
                   </a>
                 </div>
@@ -102,7 +102,7 @@ export default async function ServicesPage() {
                           className="flex items-center justify-between rounded-lg bg-white/10 px-3.5 py-2.5 text-sm transition-colors hover:bg-white/20"
                         >
                           <span className="flex items-center gap-2.5">
-                            <IconUserCheck className="h-4 w-4 text-accent" />
+                            <IconUserCheck className="h-4 w-4 text-accent-400" />
                             {d.title}
                           </span>
                           <IconArrowRight className="h-3.5 w-3.5" />

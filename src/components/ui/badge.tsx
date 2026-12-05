@@ -1,16 +1,23 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-type BadgeTone = "primary" | "accent" | "gray" | "green" | "amber" | "red" | "blue";
+export type BadgeTone =
+  | "primary"
+  | "accent"
+  | "sunset"
+  | "gray"
+  | "green"
+  | "amber"
+  | "red";
 
 const tones: Record<BadgeTone, string> = {
-  primary: "bg-primary-50 text-primary ring-1 ring-inset ring-primary-100",
-  accent: "bg-accent-50 text-accent-600 ring-1 ring-inset ring-accent-100",
-  gray: "bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200/60",
-  green: "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-100",
-  amber: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-100",
-  red: "bg-red-50 text-red-700 ring-1 ring-inset ring-red-100",
-  blue: "bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-100",
+  primary: "bg-primary-50 text-primary-600 ring-1 ring-inset ring-current/20",
+  accent: "bg-accent-50 text-accent-700 ring-1 ring-inset ring-current/20",
+  sunset: "bg-sunset-50 text-sunset-600 ring-1 ring-inset ring-current/20",
+  gray: "bg-slate-100 text-slate-600 ring-1 ring-inset ring-current/20",
+  green: "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-current/20",
+  amber: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-current/20",
+  red: "bg-red-50 text-red-700 ring-1 ring-inset ring-current/20",
 };
 
 export function Badge({

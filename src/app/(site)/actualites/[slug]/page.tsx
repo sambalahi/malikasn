@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/utils";
 import { getCollection } from "@/lib/data/site-store";
 import { IconArrowRight, IconCalendar, IconClock, IconUser } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <button
                 key={s}
                 type="button"
-                className="rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-primary/50 hover:text-primary"
+                className="rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-primary/50 hover:text-primary-600"
               >
                 {s}
               </button>
@@ -90,7 +90,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </article>
 
-      <section className="bg-slate-50 py-14">
+      <section className="bg-slate-50 py-16 lg:py-20">
         <div className="container-site max-w-6xl">
           <div className="mb-8 flex items-end justify-between">
             <div>

@@ -11,7 +11,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { IconArrowRight, IconBuilding } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Services municipaux",
@@ -30,7 +30,7 @@ export default async function ServicesMunicipauxPage() {
         crumbs={[{ label: "Institution", href: "/institution" }, { label: "Services municipaux" }]}
       />
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section
@@ -44,7 +44,7 @@ export default async function ServicesMunicipauxPage() {
             {organigrammeDirectorates.map((div, i) => (
               <Reveal key={div.id} delay={i * 60}>
                 <div className="card overflow-hidden">
-                  <div className="flex items-center gap-4 bg-gradient-to-r from-secondary to-primary px-6 py-5">
+                  <div className="flex items-center gap-4 bg-gradient-to-r from-primary to-primary-900 px-6 py-5">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
                       <IconBuilding className="h-6 w-6" />
                     </span>
@@ -78,7 +78,7 @@ export default async function ServicesMunicipauxPage() {
                             <h3 className="font-bold text-slate-900">{unit.name}</h3>
                             <p className="mt-1 text-sm leading-relaxed text-slate-600">{unit.role}</p>
                             {unit.head && (
-                              <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-primary">
+                              <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-primary-600">
                                 {unit.head.title} · {unit.head.name}
                               </p>
                             )}

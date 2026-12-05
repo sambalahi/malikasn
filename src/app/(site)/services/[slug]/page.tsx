@@ -22,7 +22,7 @@ import {
   IconUsers,
 } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -94,7 +94,7 @@ export default async function ServiceDetailPage({
         icon={<Icon className="h-10 w-10" />}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_340px]">
           {/* Contenu principal */}
           <div>
@@ -106,8 +106,8 @@ export default async function ServiceDetailPage({
                 <p className="text-[17px] leading-relaxed text-slate-600">{service.description}</p>
                 <Alert variant="info" title="Service concerné">
                   Cette démarche relève du <strong>{service.contactDepartment}</strong> de la
-                  mairie de Malika. Les informations tarifaires et les délais exacts sont en cours
-                  de validation par la commune.
+                  mairie de Malika. Les horaires, tarifs et pièces exigées sont communiqués par le
+                  service concerné, joignable au guichet de la mairie.
                 </Alert>
               </div>
             </Reveal>
@@ -142,7 +142,7 @@ export default async function ServiceDetailPage({
               <div className="rounded-2xl border-2 border-dashed border-primary/30 bg-primary-50/40 p-8 text-center">
                 <p className="text-slate-600">
                   Préparez votre demande en ligne grâce à l&apos;espace{" "}
-                  <strong className="text-primary">Mes démarches</strong>.
+                  <strong className="text-primary-600">Mes démarches</strong>.
                 </p>
                 <Link href="/demarches" className="btn-primary mt-5">
                   Accéder à mes démarches
@@ -161,7 +161,7 @@ export default async function ServiceDetailPage({
                 ].map((doc) => (
                   <div key={doc} className="flex items-center justify-between gap-3 p-4">
                     <span className="flex items-center gap-3 text-sm font-medium text-slate-700">
-                      <span className="rounded-lg bg-primary-50 p-2 text-primary">
+                      <span className="rounded-lg bg-primary-50 p-2 text-primary-600">
                         <IconDownload className="h-4 w-4" />
                       </span>
                       {doc.replace("{service.name}", service.name)}
@@ -191,7 +191,7 @@ export default async function ServiceDetailPage({
                   <dl className="mt-4 space-y-4">
                     {cardInfos.map((info) => (
                       <div key={info.label} className="flex gap-3">
-                        <info.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                        <info.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary-600" />
                         <div>
                           <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
                             {info.label}

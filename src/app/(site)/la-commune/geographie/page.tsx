@@ -18,7 +18,7 @@ export default function GeographiePage() {
         subtitle="Localisation et cadre territorial de la commune de Malika."
         crumbs={[{ label: "La Commune", href: "/la-commune" }, { label: "Géographie" }]}
       />
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>

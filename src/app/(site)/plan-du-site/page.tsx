@@ -90,12 +90,12 @@ export default function PlanDuSitePage() {
   return (
     <>
       <PageHero title="Plan du site" subtitle="Toutes les rubriques du portail de la commune de Malika." crumbs={[{ label: "Plan du site" }]} />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {groups.map((g, i) => (
             <Reveal key={g.title} delay={i * 50}>
               <nav aria-label={g.title}>
-                <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">
+                <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-primary-600">
                   {g.title}
                 </h2>
                 <ul className="space-y-2">
@@ -103,7 +103,7 @@ export default function PlanDuSitePage() {
                     <li key={l.href}>
                       <Link
                         href={l.href}
-                        className="group inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-primary"
+                        className="group inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-primary-600"
                       >
                         <IconArrowRight className="h-3 w-3 text-slate-300 transition-transform group-hover:translate-x-0.5" />
                         {l.label}

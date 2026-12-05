@@ -17,7 +17,7 @@ export default function SignalementSuiviPage() {
         subtitle="Consultez l'avancement du traitement de votre signalement."
         crumbs={[{ label: "Signaler un problème", href: "/signalement" }, { label: "Suivi" }]}
       />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <SignalementSuivi />

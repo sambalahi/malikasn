@@ -6,8 +6,10 @@ import { articles as fallbackArticles, newsCategories } from "@/lib/data/article
 import { getCollection } from "@/lib/data/site-store";
 import { Reveal } from "@/components/widgets/reveal";
 import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/empty-state";
+import { IconMegaphone } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Actualités",
@@ -35,7 +37,7 @@ export default async function ActualitesPage({
         crumbs={[{ label: "Actualités" }]}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <div className="mb-10 flex flex-wrap gap-2">
             <Link
@@ -71,9 +73,16 @@ export default async function ActualitesPage({
           </div>
 
           {filtered.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 p-16 text-center text-slate-500">
-              Aucune actualité dans cette catégorie pour le moment.
-            </div>
+            <EmptyState
+              icon={<IconMegaphone className="h-6 w-6" />}
+              title="Aucune publication dans cette catégorie"
+              description="Consultez les autres rubriques du portail ou revenez découvrir les dernières actualités de la commune."
+              action={
+                <Link href="/actualites" className="btn-outline mt-2">
+                  Toutes les actualités
+                </Link>
+              }
+            />
           )}
         </div>
       </section>

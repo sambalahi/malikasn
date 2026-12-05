@@ -9,7 +9,7 @@ import { Reveal } from "@/components/widgets/reveal";
 import { Alert } from "@/components/ui/alert";
 import { IconMapPin, IconMegaphone, IconMoney, IconUser } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const statusTone = { PLANIFIÉ: "blue", "EN COURS": "amber", ACHEVÉ: "green" } as const;
+const statusTone = { PLANIFIÉ: "primary", "EN COURS": "amber", ACHEVÉ: "green" } as const;
 
 export default async function ProjetDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -42,7 +42,7 @@ export default async function ProjetDetailPage({ params }: { params: Promise<{ s
         </div>
       </PageHero>
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_360px]">
           <div>
             {p.image && (
@@ -63,7 +63,7 @@ export default async function ProjetDetailPage({ params }: { params: Promise<{ s
               <div className="card p-6">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-sm font-semibold text-slate-500">Taux de réalisation</span>
-                  <span className="text-xl font-extrabold text-primary">{p.progress}%</span>
+                  <span className="text-xl font-extrabold text-primary-600">{p.progress}%</span>
                 </div>
                 <div className="h-3 overflow-hidden rounded-full bg-slate-100">
                   <div className="h-full rounded-full bg-gradient-to-r from-primary to-primary-500 transition-all" style={{ width: `${p.progress}%` }} />

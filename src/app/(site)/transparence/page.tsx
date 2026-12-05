@@ -70,18 +70,18 @@ export default function TransparencePage() {
         <span className="badge bg-white/15 text-white">Engagement : publication des actes</span>
       </PageHero>
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {rubrics.map((r, i) => (
               <Reveal key={r.href} delay={i * 60}>
                 <Link href={r.href} className="card card-hover group flex h-full flex-col p-6">
-                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary group-hover:text-white">
                     <r.icon className="h-6 w-6" />
                   </span>
                   <h2 className="font-bold text-slate-900">{r.title}</h2>
                   <p className="mt-1.5 flex-1 text-sm text-slate-500">{r.desc}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-600">
                     Consulter
                     <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -93,7 +93,7 @@ export default function TransparencePage() {
           <Reveal className="mt-12">
             <div className="rounded-3xl bg-slate-50 p-8">
               <div className="mb-6 flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-primary-600 shadow-sm">
                   <IconDocument className="h-5 w-5" />
                 </span>
                 <div>
@@ -108,10 +108,10 @@ export default function TransparencePage() {
           </Reveal>
 
           <Reveal className="mt-10">
-            <Alert variant="info" title="Publication progressive">
-              La commune publiera progressivement l&apos;ensemble de ses actes administratifs et
-              documents budgétaires, conformément aux exigences de transparence et d&apos;accès à
-              l&apos;information publique.
+            <Alert variant="info" title="Un espace unique de consultation">
+              Budgets, délibérations, arrêtés, rapports, marchés publics et documents officiels de la
+              commune de Malika sont regroupés dans cet espace, consultables et téléchargeables en
+              toute transparence.
             </Alert>
           </Reveal>
         </div>

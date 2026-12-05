@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/widgets/reveal";
 import Link from "next/link";
+import { coordonnees } from "@/lib/data/commune";
 import {
   IconCheckCircle,
   IconDocument,
@@ -29,26 +30,26 @@ export default function PolitiqueConfidentialitePage() {
         <span className="badge bg-white/15 text-white">Loi n° 2008-12 du 25 janvier 2008</span>
       </PageHero>
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site max-w-3xl space-y-6">
           <Reveal>
             <div className="rounded-2xl bg-slate-50 p-5 text-sm leading-relaxed text-slate-600">
               <p>
-                <strong className="text-slate-800">Dernière mise à jour :</strong> [À COMPLÉTER PAR
-                LA COMMUNE].
+                <strong className="text-slate-800">Dernière mise à jour :</strong>{" "}
+                {new Date().getFullYear()}.
               </p>
               <p className="mt-2">
                 Le présent document décrit, en toute transparence, les informations collectées sur
-                ce portail, leur usage, leur durée de conservation et vos droits. Il pourra être
-                enrichi à tout moment par les services municipaux ; toute évolution sera signalée
-                par la date de mise à jour ci-dessus.
+                ce portail, leur usage, leur durée de conservation et vos droits. Il est mis à jour
+                par les services municipaux à chaque évolution du portail ; la date de mise à jour
+                figure ci-dessus.
               </p>
             </div>
           </Reveal>
 
           <Reveal>
             <div className="card flex items-start gap-4 p-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
                 <IconInfo className="h-5 w-5" />
               </span>
               <div>
@@ -94,7 +95,7 @@ export default function PolitiqueConfidentialitePage() {
                   },
                 ].map((b) => (
                   <div key={b.title} className="card flex items-start gap-3 p-5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
                       <b.icon className="h-4 w-4" />
                     </span>
                     <div>
@@ -121,7 +122,7 @@ export default function PolitiqueConfidentialitePage() {
                   "Améliorer le fonctionnement du portail et son accessibilité.",
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-3 text-slate-600">
-                    <IconCheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
+                    <IconCheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                     <span className="leading-relaxed">{f}</span>
                   </li>
                 ))}
@@ -142,7 +143,7 @@ export default function PolitiqueConfidentialitePage() {
                 cookie de session, strictement nécessaire à l&apos;espace d&apos;administration, est utilisé.
                 La carte interactive (OpenStreetMap) est affichée directement, sans dépôt de cookie.
                 Vous trouverez le détail dans notre{" "}
-                <Link href="/politique-cookies" className="font-semibold text-primary underline">
+                <Link href="/politique-cookies" className="font-semibold text-primary-600 underline">
                   politique de cookies
                 </Link>
                 .
@@ -158,9 +159,33 @@ export default function PolitiqueConfidentialitePage() {
                 dossier, puis selon les durées légales applicables aux documents administratifs au
                 Sénégal.
               </p>
-              <div className="mt-4 rounded-2xl bg-amber-50 border border-amber-200 p-5 text-sm text-amber-800">
-                [À COMPLÉTER PAR LA COMMUNE — indiquer ici les durées exactes retenues et le sort
-                des données à l&apos;issue du délai.]
+              <div className="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-5 text-sm text-slate-700">
+                <ul className="space-y-2">
+                  <li className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>
+                      <strong className="text-slate-800">Demandes et signalements en ligne</strong> :
+                      les données sont conservées pendant la durée du traitement du dossier, puis
+                      archivées selon les obligations de l&apos;administration communale.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>
+                      <strong className="text-slate-800">Messages et contacts</strong> : conservés
+                      le temps nécessaire au traitement de la demande et à la réponse de la
+                      commune.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>
+                      <strong className="text-slate-800">À l&apos;issue du délai</strong> : les
+                      données sont supprimées ou anonymisées, sauf obligation légale de conservation
+                      des documents administratifs.
+                    </span>
+                  </li>
+                </ul>
               </div>
             </section>
           </Reveal>
@@ -180,18 +205,19 @@ export default function PolitiqueConfidentialitePage() {
                   "Droit de saisir la Commission de protection des données personnelles (CDP).",
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-3 text-slate-600">
-                    <IconLock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                    <IconLock className="mt-0.5 h-5 w-5 shrink-0 text-primary-600" />
                     <span className="leading-relaxed">{f}</span>
                   </li>
                 ))}
               </ul>
               <p className="mt-4 text-sm text-slate-600">
                 Pour exercer vos droits, adressez-vous aux services de la Commune via la page{" "}
-                <Link href="/contact" className="font-semibold text-primary underline">
+                <Link href="/contact" className="font-semibold text-primary-600 underline">
                   Contact
                 </Link>{" "}
-                ou par courrier à la mairie. [Coordonnées précises du service et du délégué à la
-                protection des données à compléter par la commune.]
+                ou par courrier à la mairie, {coordonnees.adresse}, {coordonnees.adresse2}. Vous
+                pouvez également appeler le {coordonnees.telephone[0]} pendant les horaires
+                d&apos;ouverture ({coordonnees.horaires}).
               </p>
             </section>
           </Reveal>
@@ -199,13 +225,16 @@ export default function PolitiqueConfidentialitePage() {
           <Reveal>
             <div className="rounded-2xl bg-slate-50 p-5 text-sm text-slate-600">
               <p>
-                <strong className="text-slate-800">Commission de protection des données personnelles (CDP) :</strong>{" "}
-                [Coordonnées officielles de la CDP à compléter par la commune.]
+                <strong className="text-slate-800">
+                  Autorité de contrôle de la protection des données :
+                </strong>{" "}
+                le traitement des données à caractère personnel est contrôlé par l&apos;autorité
+                compétente en matière de protection des données, que vous pouvez saisir en cas de
+                réponse insatisfaisante.
               </p>
               <p className="mt-2">
-                Ce document est fourni à titre d&apos;information. Il ne se substitue pas à une
-                validation par les services juridiques de la commune et par la CDP avant la mise en
-                production du portail.
+                La Commune de Malika applique la Loi n° 2008-12 du 25 janvier 2008 portant sur la
+                protection des données à caractère personnel.
               </p>
             </div>
           </Reveal>

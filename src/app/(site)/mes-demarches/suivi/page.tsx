@@ -17,7 +17,7 @@ export default function SuiviPage() {
         subtitle="Suivez le traitement de votre dossier en temps réel grâce à votre numéro de dossier."
         crumbs={[{ label: "Mes démarches", href: "/demarches" }, { label: "Suivi d'une demande" }]}
       />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <SuiviForm />

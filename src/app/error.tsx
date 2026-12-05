@@ -10,14 +10,14 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-16">
       <div className="mx-auto max-w-lg text-center">
-        <p className="text-sm font-bold uppercase tracking-widest text-primary">Erreur</p>
+        <p className="text-sm font-bold uppercase tracking-widest text-primary-600">Erreur</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
           Une erreur est survenue
         </h1>
         <p className="mt-4 text-slate-600">
           Le chargement de cette page a échoué. Réessayez&nbsp;; si le problème persiste, contactez
           la mairie via la page&nbsp;
-          <a href="/contact" className="font-semibold text-primary hover:underline">
+          <a href="/contact" className="font-semibold text-primary-600 hover:underline">
             Contact
           </a>
           .

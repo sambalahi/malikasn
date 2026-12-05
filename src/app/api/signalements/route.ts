@@ -12,6 +12,7 @@ const schema = z.object({
   category: z.string().min(1),
   description: z.string().min(10),
   location: z.string().optional().or(z.literal("").transform(() => undefined)),
+  photo: z.string().optional().or(z.literal("").transform(() => undefined)),
 });
 
 // Limitation simple par IP (en mémoire, par processus).
@@ -59,6 +60,7 @@ export async function POST(req: Request) {
         category: parsed.category,
         description: parsed.description,
         location: parsed.location ?? null,
+        photo: parsed.photo ?? null,
         status: "RECU",
       },
     });
@@ -87,6 +89,7 @@ export async function GET(req: Request) {
     // Suivi public par code : accessible sans session.
     // Liste complète : réservée aux services habilités.
     let where: object = code ? { trackingCode: code } : {};
+    let scopeForFilter: string[] | null | undefined = undefined;
     if (!code) {
       const ctx = await getAdminContext();
       if (!ctx) {
@@ -96,24 +99,47 @@ export async function GET(req: Request) {
         );
       }
       const scope = signalementsScope({ role: ctx.user.role, service: ctx.user.service });
+      scopeForFilter = scope;
       if (scope === null) {
         where = {};
       } else if (scope.length === 0) {
-        // Service sans périmètre signalements : instruction vide (aucune ligne).
         where = { id: "__aucun_périmètre__" };
       } else {
-        where = {
-          OR: scope.map((k) => ({ category: { contains: k } })),
-        };
+        where = {};
       }
     }
 
     const signalements = await prisma.signalement.findMany({
       where,
       orderBy: { createdAt: "desc" },
-      take: code ? 1 : 100,
+      take: code ? 1 : 250,
     });
-    return NextResponse.json({ ok: true, data: signalements });
+
+    const scopeToUse = code ? null : scopeForFilter ?? null;
+
+    // En cas de suivi public par code, on ne filtre pas.
+    const filtered = code
+      ? signalements
+      : scopeToUse === null
+      ? signalements
+      : scopeToUse.length === 0
+      ? []
+      : signalements.filter((s) => {
+          const ncat = s.category
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\\u0300-\\u036f]/g, "");
+          return scopeToUse!.some((k) =>
+            ncat.includes(
+              k
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\\u0300-\\u036f]/g, "")
+            )
+          );
+        });
+
+    return NextResponse.json({ ok: true, data: filtered.slice(0, code ? 1 : 100) });
   } catch {
     return NextResponse.json({ ok: false, error: "Service temporairement indisponible" }, { status: 503 });
   }

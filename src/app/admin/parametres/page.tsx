@@ -97,7 +97,7 @@ export default function ParametresPage() {
   }
 
   const inputCls =
-    "rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30";
+    "rounded-lg border border-slate-300 bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30";
   const labelCls = "block text-sm font-medium text-slate-700";
 
   return (
@@ -110,11 +110,11 @@ export default function ParametresPage() {
 
       {status !== "idle" && (
         <div
-          className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+          className={`mt-4 rounded-xl border border-slate-200 px-4 py-3 text-sm ${
             status === "saved"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
               : status === "error"
-                ? "border-red-200 bg-red-50 text-red-800"
+                ? "border-red-200 bg-red-50 text-red-700"
                 : "border-slate-200 bg-slate-50 text-slate-600"
           }`}
         >

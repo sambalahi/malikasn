@@ -35,8 +35,19 @@ function b64urlDecode(s: string): Uint8Array {
 }
 
 async function getKey(): Promise<CryptoKey> {
-  const raw =
-    process.env.ADMIN_SESSION_SECRET || "dev-only-insecure-secret-change-me-in-production";
+  const raw = process.env.ADMIN_SESSION_SECRET;
+  if (!raw) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("ADMIN_SESSION_SECRET must be defined in production");
+    }
+    return crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode("dev-only-insecure-secret-change-me-in-production"),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign", "verify"],
+    );
+  }
   return crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(raw),

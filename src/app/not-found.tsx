@@ -13,7 +13,7 @@ export default function NotFound() {
           className="h-full w-full object-contain p-2"
         />
       </div>
-      <p className="mt-8 text-sm font-bold uppercase tracking-wider text-primary">Erreur 404</p>
+      <p className="mt-8 text-sm font-bold uppercase tracking-wider text-primary-600">Erreur 404</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-slate-900">
         Page introuvable
       </h1>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
+import { ThemeToggle } from "./theme-toggle";
 import { mainNav } from "./navigation";
 import {
   IconArrowRight,
@@ -24,6 +25,7 @@ export function Header({ slogan }: { slogan?: string }) {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchResult[]>([]);
+  const [searching, setSearching] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const searchRef = useRef<HTMLDivElement>(null);
@@ -71,9 +73,11 @@ export function Header({ slogan }: { slogan?: string }) {
     const q = query.trim();
     if (q.length < 2) {
       setSuggestions([]);
+      setSearching(false);
       return;
     }
     const controller = new AbortController();
+    setSearching(true);
     const t = setTimeout(() => {
       fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: controller.signal })
         .then((res) => (res.ok ? res.json() : null))
@@ -82,6 +86,9 @@ export function Header({ slogan }: { slogan?: string }) {
         })
         .catch(() => {
           // hors ligne : aucune suggestion
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setSearching(false);
         });
     }, 250);
     return () => {
@@ -95,8 +102,8 @@ export function Header({ slogan }: { slogan?: string }) {
       className={cn(
         "sticky top-0 z-50 w-full border-b transition-all duration-500 ease-out",
         scrolled
-          ? "border-slate-200/60 bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_16px_rgba(0,0,0,0.06)] backdrop-blur-xl"
-          : "border-transparent bg-white/80 backdrop-blur-md"
+          ? "border-slate-200/60 bg-surface/95 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_16px_rgba(0,0,0,0.06)] backdrop-blur-xl"
+          : "border-transparent bg-surface/80 backdrop-blur-md"
       )}
     >
       {/* Bandeau institutionnel supérieur */}
@@ -161,8 +168,8 @@ export function Header({ slogan }: { slogan?: string }) {
                       className={cn(
                         "group relative flex items-center gap-1 rounded-lg px-3 py-2 text-[13px] font-medium transition-all duration-200",
                         active
-                          ? "font-semibold text-primary"
-                          : "text-slate-600 hover:bg-primary-50/50 hover:text-primary",
+                          ? "font-semibold text-primary-600"
+                          : "text-slate-600 hover:bg-primary-50/50 hover:text-primary-600",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       )}
                     >
@@ -176,7 +183,7 @@ export function Header({ slogan }: { slogan?: string }) {
                       />
                     </button>
                     {isOpen && (
-                      <ul className="absolute left-0 top-full z-50 mt-1 min-w-[220px] animate-fade-down origin-top-left rounded-xl border border-slate-100 bg-white/95 p-2 shadow-soft-lg backdrop-blur-xl">
+                      <ul className="absolute left-0 top-full z-50 mt-1 min-w-[220px] animate-fade-down origin-top-left rounded-xl border border-slate-100 bg-surface/95 p-2 shadow-soft-lg backdrop-blur-xl">
                         {item.children!.map((child) => {
                           const childActive = pathname === child.href || pathname?.startsWith(child.href + "/");
                           return (
@@ -186,8 +193,8 @@ export function Header({ slogan }: { slogan?: string }) {
                                 className={cn(
                                   "flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors",
                                   childActive
-                                    ? "bg-primary-50 font-semibold text-primary"
-                                    : "text-slate-700 hover:bg-primary-50/60 hover:text-primary"
+                                    ? "bg-primary-50 font-semibold text-primary-600"
+                                    : "text-slate-700 hover:bg-primary-50/60 hover:text-primary-600"
                                 )}
                               >
                                 {child.label}
@@ -209,8 +216,8 @@ export function Header({ slogan }: { slogan?: string }) {
                     className={cn(
                       "group relative rounded-lg px-3 py-2 text-[13px] font-medium transition-all duration-200",
                       active
-                        ? "font-semibold text-primary"
-                        : "text-slate-600 hover:bg-primary-50/50 hover:text-primary",
+                        ? "font-semibold text-primary-600"
+                        : "text-slate-600 hover:bg-primary-50/50 hover:text-primary-600",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                     )}
                     aria-current={active ? "page" : undefined}
@@ -237,16 +244,16 @@ export function Header({ slogan }: { slogan?: string }) {
               onClick={() => setSearchOpen((v) => !v)}
               aria-label="Rechercher sur le site"
               aria-expanded={searchOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-xl p-0 text-slate-600 transition-all duration-200 hover:bg-primary-50/70 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+              className="flex h-10 w-10 items-center justify-center rounded-xl p-0 text-slate-600 transition-all duration-200 hover:bg-primary-50/70 hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             >
               <IconSearch className="h-5 w-5" />
             </button>
 
             {searchOpen && (
-              <div className="absolute right-0 top-full mt-2 w-[min(92vw,440px)] animate-fade-down origin-top-right rounded-2xl border border-slate-100 bg-white/95 p-3 shadow-soft-lg backdrop-blur-xl">
+              <div className="absolute right-0 top-full mt-2 w-[min(92vw,440px)] animate-fade-down origin-top-right rounded-2xl border border-slate-100 bg-surface/95 p-3 shadow-soft-lg backdrop-blur-xl">
                 <form onSubmit={submitSearch} role="search">
-                  <div className="flex items-center gap-2 rounded-xl border border-primary/20 bg-primary-50/30 px-3 transition-all focus-within:border-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-primary/10">
-                    <IconSearch className="h-4 w-4 shrink-0 text-primary" />
+                  <div className="flex items-center gap-2 rounded-xl border border-primary/20 bg-primary-50/30 px-3 transition-all focus-within:border-primary focus-within:bg-surface focus-within:ring-4 focus-within:ring-primary/10">
+                    <IconSearch className="h-4 w-4 shrink-0 text-primary-600" />
                     <input
                       autoFocus
                       value={query}
@@ -268,41 +275,63 @@ export function Header({ slogan }: { slogan?: string }) {
                   </div>
                 </form>
 
-                {suggestions.length > 0 && (
-                  <ul className="mt-2 overflow-hidden rounded-xl border border-slate-100 bg-white animate-fade-in">
+                {searching && (
+                  <div className="mt-2 flex items-center gap-2 rounded-xl border border-slate-100 bg-surface px-3 py-2.5">
+                    <span className="flex gap-1">
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary/60" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:0.12s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:0.24s]" />
+                    </span>
+                    <span className="text-sm text-slate-500">Recherche en cours…</span>
+                  </div>
+                )}
+
+                {!searching && suggestions.length > 0 && (
+                  <ul role="listbox" aria-label="Suggestions" className="mt-2 overflow-hidden rounded-xl border border-slate-100 bg-surface animate-fade-in">
                     {suggestions.map((s, i) => (
-                      <li key={s.href} className={i > 0 ? "border-t border-slate-50" : ""}>
+                      <li
+                        key={s.href + s.title}
+                        role="option"
+                        aria-selected="false"
+                        className={i > 0 ? "border-t border-slate-50" : ""}
+                      >
                         <Link
                           href={s.href}
                           onClick={() => setSearchOpen(false)}
-                          className="group flex items-center justify-between px-3 py-2.5 text-sm text-slate-700 transition-colors hover:bg-primary-50/60 hover:text-primary"
+                          className="group flex items-center justify-between px-3 py-2.5 text-sm text-slate-700 transition-colors hover:bg-primary-50/60 hover:text-primary-600"
                         >
                           <span className="flex items-center gap-2">
                             <span
                               className={cn(
-                                "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
-                                s.type === "service" || s.type === "demarche"
-                                  ? "bg-primary-50 text-primary"
-                                  : s.type === "actualite"
-                                    ? "bg-accent-50 text-accent-600"
+                                "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                                s.type === "Service" || s.type === "Démarche"
+                                  ? "bg-primary-50 text-primary-600"
+                                  : s.type === "Actualité"
+                                    ? "bg-accent-50 text-accent-700"
                                     : "bg-slate-100 text-slate-500"
                               )}
                             >
                               {s.type}
                             </span>
-                            {s.title}
+                            <span className="truncate">{s.title}</span>
                           </span>
-                          <IconArrowRight className="h-3.5 w-3.5 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                          <IconArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-primary-600" />
                         </Link>
                       </li>
                     ))}
                   </ul>
                 )}
 
+                {!searching && query.trim().length >= 2 && suggestions.length === 0 && (
+                  <p className="mt-2 rounded-xl border border-dashed border-slate-200 bg-surface px-3 py-3 text-center text-sm text-slate-500">
+                    Aucun résultat pour « {query.trim()} ».
+                  </p>
+                )}
+
                 <div className="mt-3 flex items-center justify-between px-1">
                   <button
                     onClick={submitSearch}
-                    className="group flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-primary-700"
+                    className="group flex items-center gap-1 text-sm font-semibold text-primary-600 transition-colors hover:text-primary-700"
                   >
                     Recherche avancée
                     <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -314,6 +343,9 @@ export function Header({ slogan }: { slogan?: string }) {
               </div>
             )}
           </div>
+
+          {/* Thème clair / sombre */}
+          <ThemeToggle />
 
           {/* Espace citoyen — visible dans le bandeau institutionnel (lg+) et le menu mobile */}
           <span className="hidden xl:inline-flex">
@@ -328,7 +360,7 @@ export function Header({ slogan }: { slogan?: string }) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={mobileOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-xl p-0 text-slate-700 transition-all duration-200 hover:bg-primary-50/70 hover:text-primary xl:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="flex h-10 w-10 items-center justify-center rounded-xl p-0 text-slate-700 transition-all duration-200 hover:bg-primary-50/70 hover:text-primary-600 xl:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             {mobileOpen ? <IconClose className="h-6 w-6" /> : <IconMenu className="h-6 w-6" />}
           </button>
@@ -338,7 +370,7 @@ export function Header({ slogan }: { slogan?: string }) {
       {/* Menu mobile */}
       <div
         className={cn(
-          "overflow-hidden bg-white/95 backdrop-blur-xl transition-all duration-500 ease-out xl:hidden",
+          "overflow-hidden bg-surface/95 backdrop-blur-xl transition-all duration-500 ease-out xl:hidden",
           mobileOpen ? "max-h-[70vh] animate-fade-down border-t border-slate-100" : "max-h-0"
         )}
       >
@@ -371,7 +403,7 @@ export function Header({ slogan }: { slogan?: string }) {
                       className={cn(
                         "group flex w-full items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-all duration-200",
                         active
-                          ? "bg-gradient-to-r from-primary-50 to-transparent font-semibold text-primary"
+                          ? "bg-gradient-to-r from-primary-50 to-transparent font-semibold text-primary-600"
                           : "text-slate-700 hover:bg-primary-50/50"
                       )}
                     >
@@ -379,7 +411,7 @@ export function Header({ slogan }: { slogan?: string }) {
                       <IconChevronDown
                         className={cn(
                           "h-4 w-4 transition-transform duration-200",
-                          isExpanded ? "rotate-180 text-primary" : "text-slate-400"
+                          isExpanded ? "rotate-180 text-primary-600" : "text-slate-400"
                         )}
                       />
                     </button>
@@ -394,8 +426,8 @@ export function Header({ slogan }: { slogan?: string }) {
                                 className={cn(
                                   "flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors",
                                   childActive
-                                    ? "bg-primary-50 font-semibold text-primary"
-                                    : "text-slate-600 hover:bg-primary-50/50 hover:text-primary"
+                                    ? "bg-primary-50 font-semibold text-primary-600"
+                                    : "text-slate-600 hover:bg-primary-50/50 hover:text-primary-600"
                                 )}
                               >
                                 {child.label}
@@ -403,7 +435,7 @@ export function Header({ slogan }: { slogan?: string }) {
                                   className={cn(
                                     "h-3.5 w-3.5 transition-all duration-200",
                                     childActive
-                                      ? "text-primary opacity-100"
+                                      ? "text-primary-600 opacity-100"
                                       : "-translate-x-1 text-slate-300 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                                   )}
                                 />
@@ -431,7 +463,7 @@ export function Header({ slogan }: { slogan?: string }) {
                     className={cn(
                       "group flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-all duration-200",
                       active
-                        ? "bg-gradient-to-r from-primary-50 to-transparent font-semibold text-primary"
+                        ? "bg-gradient-to-r from-primary-50 to-transparent font-semibold text-primary-600"
                         : "text-slate-700 hover:bg-primary-50/50"
                     )}
                   >
@@ -440,7 +472,7 @@ export function Header({ slogan }: { slogan?: string }) {
                       className={cn(
                         "h-4 w-4 transition-all duration-200",
                         active
-                          ? "text-primary opacity-100"
+                          ? "text-primary-600 opacity-100"
                           : "-translate-x-1 text-slate-300 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                       )}
                     />

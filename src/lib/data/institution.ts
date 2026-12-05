@@ -128,7 +128,36 @@ export const commissions = [
     name: "Commission Environnement et Salubrité",
     domain: "Veille à l'assainissement, à la gestion des déchets et au cadre de vie.",
   },
-] as const;
+];
+
+// Interface pour les commissions (telles que publiées par la Commune)
+export interface Commission {
+  id?: string;
+  name: string;
+  domain: string;
+  description?: string;
+  missions?: string[];
+}
+
+// Retourne les membres d'une commission parmi les conseillers
+export function getCommissionMembers(
+  conseillers: Official[],
+  commission: Commission
+): Official[] {
+  // Logique simplifiée : association basique
+  return [];
+}
+
+// Retourne le président d'une commission parmi les conseillers
+export function getCommissionPresident(
+  conseillers: Official[],
+  commission: Commission
+): Official | undefined {
+  // Logique simplifiée : recherche du conseiller dont le rôle indique " Président"
+  return conseillers.find(
+    (c) => c.role?.includes(" Président") || c.role?.includes("Maire")
+  );
+}
 
 // =====================================================
 // ORGANIGRAMME — généré à partir des services du portail

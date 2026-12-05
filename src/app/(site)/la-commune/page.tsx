@@ -85,7 +85,7 @@ export default function LaCommunePage() {
         crumbs={[{ label: "La Commune" }]}
       />
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section
@@ -151,7 +151,7 @@ export default function LaCommunePage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-16">
+      <section className="bg-slate-50 py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section label="Explorer" title="Tout sur la Commune" align="left" />
@@ -160,12 +160,12 @@ export default function LaCommunePage() {
             {pages.map((p, i) => (
               <Reveal key={p.href} delay={i * 60}>
                 <Link href={p.href} className="card card-hover group flex h-full flex-col p-6">
-                  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                    <p.icon className="h-5 w-5" />
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary group-hover:text-white">
+                    <p.icon className="h-6 w-6" />
                   </span>
                   <h3 className="font-bold text-slate-900">{p.title}</h3>
                   <p className="mt-1.5 flex-1 text-sm text-slate-500">{p.desc}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-600">
                     Consulter
                     <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>

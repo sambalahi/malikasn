@@ -709,7 +709,7 @@ export default function AdminOrganigrammePage() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
+      <div className="mt-6 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-700">
         <strong>Publication :</strong> les modifications sont enregistrées et publiées
         immédiatement sur le site public. Le rendu est visible sur l&apos;organigramme et
         sur les fiches de poste.

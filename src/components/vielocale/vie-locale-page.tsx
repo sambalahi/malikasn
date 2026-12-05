@@ -26,7 +26,7 @@ export function VieLocalePage({
   return (
     <>
       <PageHero title={title} subtitle={subtitle} crumbs={[{ label: "Vie locale", href: "/vie-locale" }, { label: title }]} />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <p className="mx-auto max-w-3xl text-center text-[17px] leading-relaxed text-slate-600">
@@ -40,7 +40,7 @@ export function VieLocalePage({
                   <h2 className="font-bold text-slate-900">{item.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
                   {item.href && (
-                    <Link href={item.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    <Link href={item.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-600">
                       En savoir plus
                       <IconArrowRight className="h-3.5 w-3.5" />
                     </Link>

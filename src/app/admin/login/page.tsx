@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-night-950 px-4">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-2xl font-extrabold text-white">
@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-2xl bg-white p-8 shadow-2xl">
+        <form onSubmit={handleSubmit} className="rounded-2xl bg-surface p-8 shadow-2xl">
           <div className="space-y-5">
             <Input
               label="Adresse email"

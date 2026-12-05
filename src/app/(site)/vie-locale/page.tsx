@@ -30,7 +30,7 @@ export default function VieLocaleIndexPage() {
         crumbs={[{ label: "Vie locale" }]}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site">
           <Reveal>
             <Section label="Vivre à Malika" title="Votre quotidien dans la commune" align="left" />
@@ -39,9 +39,9 @@ export default function VieLocaleIndexPage() {
             {sections.map((s, i) => (
               <Reveal key={s.href} delay={i * 60}>
                 <Link href={s.href} className="card card-hover group flex h-full flex-col p-6">
-                  <h2 className="text-lg font-bold text-slate-900 group-hover:text-primary">{s.title}</h2>
+                  <h2 className="text-lg font-bold text-slate-900 group-hover:text-primary-600">{s.title}</h2>
                   <p className="mt-2 flex-1 text-sm text-slate-500">{s.desc}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-600">
                     Découvrir
                     <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>

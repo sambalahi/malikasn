@@ -6,8 +6,11 @@ import { DocumentCard } from "@/components/widgets/document-card";
 import { Input, Select } from "@/components/ui/form";
 import { IconSearch, IconShield } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
+import { EmptyState } from "@/components/ui/empty-state";
 
-const yearOptions = ["2026", "2025", "2024"].map((y) => ({ value: y, label: y }));
+const yearOptions = Array.from(new Set(documents.map((d) => d.year)))
+  .sort((a, b) => b.localeCompare(a))
+  .map((y) => ({ value: y, label: y }));
 
 export function DocumentSearch() {
   const [query, setQuery] = useState("");
@@ -20,7 +23,7 @@ export function DocumentSearch() {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "");
     return documents.filter((d) => {
-      const inQ = !q || d.title.toLowerCase().replace(/[\u0300-\u036f]/g, "").includes(q);
+      const inQ = !q || d.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q);
       const inCat = !category || d.category === category;
       const inYear = !year || d.year === year;
       return inQ && inCat && inYear;
@@ -66,7 +69,7 @@ export function DocumentSearch() {
               setCategory("");
               setYear("");
             }}
-            className="text-sm font-semibold text-primary hover:text-primary-700"
+            className="text-sm font-semibold text-primary-600 hover:text-primary-700"
           >
             Réinitialiser les filtres
           </button>
@@ -74,12 +77,12 @@ export function DocumentSearch() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 p-14 text-center">
-          <IconSearch className="h-8 w-8 text-slate-300" />
-          <p className="text-slate-500">
-            Aucun document ne correspond à votre recherche.
-          </p>
-        </div>
+        <EmptyState
+          className="mt-4"
+          icon={<IconSearch className="h-6 w-6" />}
+          title="Aucun document trouvé"
+          description="Aucun document ne correspond à votre recherche. Modifiez vos filtres ou explorez l'ensemble du fonds documentaire."
+        />
       ) : (
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((d) => (

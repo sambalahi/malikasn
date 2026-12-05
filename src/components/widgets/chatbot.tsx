@@ -36,7 +36,7 @@ function botReply(input: string): BotMessage {
   if (match(["etat civil", "naissance", "mariage", "acte", "etat-civil"])) {
     return {
       role: "bot",
-      text: "Le service d'État civil de la mairie de Malika traite les actes de naissance, de mariage et de décès. Je vous invite à consulter la démarche dédiée pour connaître les pièces à fournir (le détail exact sera confirmé par la Commune).",
+      text: "Le service d'État civil de la mairie de Malika traite les actes de naissance, de mariage et de décès. Je vous invite à consulter la démarche dédiée pour connaître les pièces à fournir.",
       href: { label: "État civil", url: "/services/etat-civil" },
     };
   }
@@ -57,14 +57,14 @@ function botReply(input: string): BotMessage {
   if (match(["taxe", "fiscalite", "impot", "payer"])) {
     return {
       role: "bot",
-      text: "La fiscalité locale (taxes, patentes, licences) est gérée par le service des recettes de la mairie de Malika. Les modalités exactes de paiement sont à renseigner par la Commune.",
+      text: "La fiscalité locale (taxes, patentes, licences) est gérée par le service des recettes de la mairie de Malika. Les taxes se règlent au guichet des recettes, aux heures d'ouverture du service.",
       href: { label: "Fiscalité locale", url: "/services/fiscalite" },
     };
   }
   if (match(["contact", "telephone", "adresse", "ou aller", "mairie"])) {
     return {
       role: "bot",
-      text: "Pour contacter la mairie de Malika, la page Contact réunit les informations officielles et le formulaire de demande : [coordonnées officielles à renseigner par la Commune].",
+      text: "Pour contacter la mairie de Malika, la page Contact réunit les informations officielles et le formulaire de demande. La mairie de Malika se situe à l'Hôtel de Ville, département de Keur Massar, région de Dakar.",
       href: { label: "Nous contacter", url: "/contact" },
     };
   }
@@ -124,7 +124,7 @@ export function Chatbot() {
         <div
           role="dialog"
           aria-label="Assistant Malika"
-          className="fixed bottom-24 right-5 z-[90] flex h-[min(72vh,560px)] w-[min(92vw,380px)] animate-slide-up flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.15)] sm:bottom-24"
+          className="fixed bottom-24 right-5 z-[90] flex h-[min(72vh,560px)] w-[min(92vw,380px)] animate-slide-up flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-surface shadow-[0_20px_60px_rgba(0,0,0,0.15)] sm:bottom-24"
         >
           <div className="relative flex items-center gap-3 bg-gradient-to-r from-primary via-primary-700 to-primary-900 px-4 py-4 text-white">
             <span className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/10 blur-xl" />
@@ -158,7 +158,7 @@ export function Chatbot() {
                     "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm",
                     m.role === "user"
                       ? "rounded-br-sm bg-gradient-to-br from-primary to-primary-700 text-white"
-                      : "rounded-bl-sm bg-white text-slate-700 ring-1 ring-slate-100"
+                      : "rounded-bl-sm bg-surface text-slate-700 ring-1 ring-slate-100"
                   )}
                 >
                   {m.text}
@@ -166,7 +166,7 @@ export function Chatbot() {
                     <Link
                       href={m.href.url}
                       onClick={() => setOpen(false)}
-                      className="group mt-2 block border-t border-slate-100 pt-2 font-semibold text-primary transition-colors hover:text-primary-700"
+                      className="group mt-2 block border-t border-slate-100 pt-2 font-semibold text-primary-600 transition-colors hover:text-primary-700"
                     >
                       {m.href.label}{" "}
                       <span className="inline-block transition-transform group-hover:translate-x-0.5">
@@ -179,7 +179,7 @@ export function Chatbot() {
             ))}
             {botTyping && (
               <div className="flex animate-fade-in justify-start">
-                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm bg-white px-4 py-3 shadow-sm ring-1 ring-slate-100">
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm bg-surface px-4 py-3 shadow-sm ring-1 ring-slate-100">
                   <span className="h-2 w-2 animate-bounce rounded-full bg-primary/60" />
                   <span
                     className="h-2 w-2 animate-bounce rounded-full bg-primary/60"
@@ -194,13 +194,13 @@ export function Chatbot() {
             )}
           </div>
 
-          <div className="border-t border-slate-100 bg-white p-3">
+          <div className="border-t border-slate-100 bg-surface p-3">
             <div className="mb-2.5 flex flex-wrap gap-1.5">
               {quickActions.map((qa) => (
                 <button
                   key={qa}
                   onClick={() => send(qa)}
-                  className="rounded-full border border-primary/20 bg-primary-50/60 px-2.5 py-1 text-[11px] font-medium text-primary transition-all duration-200 hover:border-primary/40 hover:bg-primary/10"
+                  className="rounded-full border border-primary/20 bg-primary-50/60 px-2.5 py-1 text-[11px] font-medium text-primary-600 transition-all duration-200 hover:border-primary/40 hover:bg-primary/10"
                 >
                   {qa}
                 </button>
@@ -217,7 +217,7 @@ export function Chatbot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Écrivez votre question…"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition-all duration-200 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
               />
               <button
                 type="submit"

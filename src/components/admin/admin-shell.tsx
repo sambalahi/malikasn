@@ -67,7 +67,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-100 lg:flex-row">
-      <aside className="bg-slate-950 text-slate-300 lg:w-64 lg:shrink-0">
+      <aside className="bg-night-950 text-night-300 lg:w-64 lg:shrink-0">
         <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
           <Link href="/admin/dashboard" className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-lg font-extrabold text-white">
@@ -91,7 +91,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                       "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                       active
                         ? "bg-primary text-white"
-                        : "text-slate-400 hover:bg-white/5 hover:text-white"
+                        : "text-night-400 hover:bg-white/5 hover:text-white"
                     )}
                   >
                     <item.icon className="h-5 w-5" />
@@ -105,7 +105,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="border-t border-slate-800 p-3">
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-night-400 transition-colors hover:bg-white/5 hover:text-white"
           >
             <IconRefresh className="h-5 w-5" />
             Site public
@@ -121,28 +121,28 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-3.5">
+        <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-surface px-6 py-3.5">
           <p className="text-sm font-semibold text-slate-700">
             Espace administration
           </p>
           <div className="flex items-center gap-2.5 text-sm text-slate-500">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50 text-primary">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50 text-primary-600">
               <IconUser className="h-4 w-4" />
             </span>
             <div className="leading-tight">
               <span className="block font-medium text-slate-700">{session.name}</span>
               <span className="badge bg-slate-100 text-[11px] text-slate-500">{roleLabel}</span>
-              {serviceLabel && <span className="ml-1 text-[11px] text-slate-400">· {serviceLabel}</span>}
+              {serviceLabel && <span className="ml-1 text-[11px] text-night-400">· {serviceLabel}</span>}
             </div>
           </div>
         </header>
 
-        <div className="bg-primary-50 px-6 py-2 text-xs text-primary-800">
+        <div className="bg-primary-50 px-6 py-2 text-xs text-primary-700">
           <span className="font-bold">Espace réservé</span> — accès réservé aux agents habilités de
           la commune de Malika.
           <button
             onClick={() => window.location.assign("/")}
-            className="ml-2 font-semibold underline hover:text-primary-900"
+            className="ml-2 font-semibold underline hover:text-primary-700"
           >
             Retour au site public
           </button>

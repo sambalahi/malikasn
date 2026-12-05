@@ -3,6 +3,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/widgets/reveal";
 import { ContactForm } from "@/components/contact/contact-form";
 import { MapWrapper } from "@/components/widgets/map-wrapper";
+import { ItineraireMairie } from "@/components/widgets/itineraire-mairie";
 import { coordonnees } from "@/lib/data/commune";
 import { IconClock, IconMail, IconMapPin, IconPhone } from "@/components/icons";
 
@@ -46,14 +47,14 @@ export default function ContactPage() {
         <span className="badge bg-white/15 text-white">Accueil du public et guichet unique</span>
       </PageHero>
 
-      <section className="py-14 lg:py-20">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div className="space-y-4">
             <Reveal>
               <div className="grid gap-4 sm:grid-cols-2">
                 {infos.map((i) => (
                   <div key={i.title} className="card card-hover p-5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
                       <i.icon className="h-5 w-5" />
                     </span>
                     <h2 className="mt-3 font-bold text-slate-900">{i.title}</h2>
@@ -66,18 +67,34 @@ export default function ContactPage() {
                 ))}
               </div>
             </Reveal>
-            <div>
+            <div className="space-y-6">
+              <div className="mb-4 card p-5">
+                <h3 className="font-bold text-slate-900">Hôtel de Ville — Coordonnées GPS</h3>
+                <p className="mt-1 text-sm text-slate-600">
+                  {coordonnees.positionHotelDeVille[0].toFixed(4)},{" "}
+                  {coordonnees.positionHotelDeVille[1].toFixed(4)}
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Coordonnées de l&apos;hôtel de ville de Malika.
+                </p>
+              </div>
               <MapWrapper
-                center={coordonnees.position}
-                zoom={13}
+                center={coordonnees.positionHotelDeVille}
+                zoom={14}
                 markers={[
                   {
+                    position: coordonnees.positionHotelDeVille,
+                    title: "Hôtel de Ville de Malika",
+                    description: coordonnees.adresse,
+                  },
+                  {
                     position: coordonnees.position,
-                    title: "Commune de Malika",
-                    description: "Mairie de Malika",
+                    title: "Commune de Malika (centre)",
+                    description: "Département de Keur Massar — Région de Dakar",
                   },
                 ]}
               />
+              <ItineraireMairie />
             </div>
           </div>
 

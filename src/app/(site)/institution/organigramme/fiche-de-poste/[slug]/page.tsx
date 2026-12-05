@@ -17,7 +17,7 @@ import {
   IconPhone,
 } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,
@@ -74,23 +74,23 @@ export default async function FicheDePostePage({
         icon={<IconBuilding className="h-10 w-10" />}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_340px]">
           {/* Main content */}
           <div className="space-y-10">
             {/* Path */}
             <Reveal>
               <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                <IconNetwork className="h-4 w-4 text-primary" />
+                <IconNetwork className="h-4 w-4 text-primary-600" />
                 {path.map((n, i) => (
                   <span key={n.id} className="flex items-center gap-2">
                     {i > 0 && <IconChevronRight className="h-3 w-3 text-slate-300" />}
                     {n.slug === slug ? (
-                      <span className="font-semibold text-primary">{n.label}</span>
+                      <span className="font-semibold text-primary-600">{n.label}</span>
                     ) : (
                       <Link
                         href={`/institution/organigramme/fiche-de-poste/${n.slug}`}
-                        className="hover:text-primary transition-colors"
+                        className="hover:text-primary-600 transition-colors"
                       >
                         {n.label}
                       </Link>
@@ -144,7 +144,7 @@ export default async function FicheDePostePage({
                         href={`/institution/organigramme/fiche-de-poste/${child.slug}`}
                         className="card card-hover flex items-start gap-3 p-4 transition-all hover:border-primary/30"
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary-600">
                           <IconBuilding className="h-4 w-4" />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -185,7 +185,7 @@ export default async function FicheDePostePage({
                       <p className="mt-1 text-sm text-slate-500">{headFullName}</p>
                     )}
                     <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
-                      {serviceLabel && <Badge tone="blue">{serviceLabel}</Badge>}
+                      {serviceLabel && <Badge tone="primary">{serviceLabel}</Badge>}
                       {head?.active === false ? (
                         <Badge tone="red">Poste non pourvu / suspendu</Badge>
                       ) : (
@@ -196,13 +196,13 @@ export default async function FicheDePostePage({
                       <div className="mt-3 space-y-1 text-sm text-slate-600">
                         {head.email && (
                           <p className="flex items-center justify-center gap-1.5">
-                            <IconMail className="h-3.5 w-3.5 text-primary" />
+                            <IconMail className="h-3.5 w-3.5 text-primary-600" />
                             {head.email}
                           </p>
                         )}
                         {head.phone && (
                           <p className="flex items-center justify-center gap-1.5">
-                            <IconPhone className="h-3.5 w-3.5 text-primary" />
+                            <IconPhone className="h-3.5 w-3.5 text-primary-600" />
                             {head.phone}
                           </p>
                         )}

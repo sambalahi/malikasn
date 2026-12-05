@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,55 +10,112 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // -----------------------------------------------------
+        // CHARTE GRAPHIQUE — COMMUNE DE MALIKA
+        // -----------------------------------------------------
+        // Les couleurs de surface et de texte passent par des
+        // variables CSS : le thème clair / sombre bascule sans
+        // dupliquer les classes.
+        //   · primary  : bleu institutionnel (#004D80)
+        //   · accent   : orange de mise en avant (#D98C2B)
+        //   · sunset   : corail, couleur secondaire (#E2725A)
+        //   · sand     : crème chaud des fonds alternés
+        //   · slate    : échelle de gris (textes, bordures)
+        // -----------------------------------------------------
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
         primary: {
           DEFAULT: "#004D80",
-          50: "#eef7fd",
+          50: "rgb(var(--c-primary-50) / <alpha-value>)",
           100: "#d4e9f7",
           200: "#a9d3ef",
           300: "#7abde6",
           400: "#4ba6dc",
           500: "#1d8fcb",
-          600: "#006A9C",
-          700: "#005a86",
+          600: "rgb(var(--c-primary-600) / <alpha-value>)",
+          700: "rgb(var(--c-primary-700) / <alpha-value>)",
           800: "#004D80",
           900: "#063a5e",
           foreground: "#ffffff",
         },
         accent: {
+          // Orange vif : usage décoratif (halos, pastilles, dégradés).
           DEFAULT: "#D98C2B",
-          50: "#fef9ef",
+          50: "rgb(var(--c-accent-50) / <alpha-value>)",
           100: "#fcebd2",
           200: "#f8d7a4",
           300: "#f3bf6d",
+          // Teinte claire : texte d'accent sur fond sombre.
           400: "#eda33c",
           500: "#D98C2B",
-          600: "#b06e1a",
-          700: "#8c5414",
+          // Fond portant du texte blanc (boutons) — contraste AA.
+          600: "#B45309",
+          // Texte d'accent sur surface claire ou sombre (thématisable).
+          700: "rgb(var(--c-accent-700) / <alpha-value>)",
           800: "#6a4010",
           900: "#4c2f0e",
         },
         sunset: {
           DEFAULT: "#E2725A",
-          50: "#fdf4f1",
+          50: "rgb(var(--c-sunset-50) / <alpha-value>)",
           100: "#fbe9e4",
           200: "#f5d3c9",
           300: "#eeb2a2",
           400: "#e5937d",
           500: "#E2725A",
-          600: "#c95a42",
-          700: "#a84735",
+          600: "rgb(var(--c-sunset-600) / <alpha-value>)",
+          700: "rgb(var(--c-sunset-700) / <alpha-value>)",
           800: "#87392c",
           900: "#6d2e25",
         },
         sand: {
           DEFAULT: "#F5F0E8",
-          50: "#faf8f4",
+          50: "rgb(var(--c-sand-50) / <alpha-value>)",
           100: "#F5F0E8",
           200: "#e9e0d0",
         },
+        slate: {
+          50: "rgb(var(--c-slate-50) / <alpha-value>)",
+          100: "rgb(var(--c-slate-100) / <alpha-value>)",
+          200: "rgb(var(--c-slate-200) / <alpha-value>)",
+          300: "rgb(var(--c-slate-300) / <alpha-value>)",
+          400: "rgb(var(--c-slate-400) / <alpha-value>)",
+          500: "rgb(var(--c-slate-500) / <alpha-value>)",
+          600: "rgb(var(--c-slate-600) / <alpha-value>)",
+          700: "rgb(var(--c-slate-700) / <alpha-value>)",
+          800: "rgb(var(--c-slate-800) / <alpha-value>)",
+          900: "rgb(var(--c-slate-900) / <alpha-value>)",
+          950: "#020617",
+        },
+        // Fonds toujours sombres (pied de page, administration,
+        // surcouches) — jamais inversés par le thème sombre.
+        night: {
+          DEFAULT: "#0f172a",
+          100: "#f1f5f9",
+          200: "#e2e8f0",
+          300: "#cbd5e1",
+          400: "#94a3b8",
+          900: "#0f172a",
+          950: "#020617",
+        },
+        emerald: {
+          50: "rgb(var(--c-emerald-50) / <alpha-value>)",
+          700: "rgb(var(--c-emerald-700) / <alpha-value>)",
+        },
+        amber: {
+          50: "rgb(var(--c-amber-50) / <alpha-value>)",
+          700: "rgb(var(--c-amber-700) / <alpha-value>)",
+        },
+        red: {
+          50: "rgb(var(--c-red-50) / <alpha-value>)",
+          700: "rgb(var(--c-red-700) / <alpha-value>)",
+        },
+        sky: {
+          50: "rgb(var(--c-sky-50) / <alpha-value>)",
+          700: "rgb(var(--c-sky-700) / <alpha-value>)",
+        },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
       },
       typography: {
         DEFAULT: {

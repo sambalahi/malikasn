@@ -4,8 +4,8 @@ import { IconUser } from "@/components/icons";
 
 const palettes = [
   "bg-primary text-white",
-  "bg-secondary text-white",
-  "bg-accent text-white",
+  "bg-sunset-800 text-white",
+  "bg-accent-600 text-white",
   "bg-sky-600 text-white",
   "bg-emerald-600 text-white",
   "bg-amber-600 text-white",
@@ -51,7 +51,7 @@ export function Avatar({
     return (
       <div
         className={cn(
-          "relative shrink-0 overflow-hidden rounded-full ring-2 ring-white shadow-md",
+          "relative shrink-0 overflow-hidden rounded-full ring-2 ring-surface shadow-md",
           sizes[size],
           className
         )}
@@ -70,7 +70,7 @@ export function Avatar({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full ring-2 ring-white shadow-md",
+        "flex shrink-0 items-center justify-center rounded-full ring-2 ring-surface shadow-md",
         sizes[size],
         avatarPalette(key),
         className

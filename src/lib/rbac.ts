@@ -51,9 +51,26 @@ export type Role = "SUPER_ADMIN" | "SERVICE_ADMIN" | "EDITEUR";
 /** Rôles historiques/principaux considérés comme « super administrateur ». */
 const SUPER_ROLES: ReadonlySet<string> = new Set(["SUPER_ADMIN", "ADMIN"]);
 
+export interface Permission {
+  module: ModuleKey;
+  actions: ActionKey[];
+}
+
 export interface Actor {
   role: string;
   service?: string | null;
+  permissions?: Permission[];
+}
+
+/** Retourne les permissions personnalisées d’un acteur s’il en a défini. */
+function customPermissions(actor: Actor): Map<ModuleKey, Set<ActionKey>> {
+  const map = new Map<ModuleKey, Set<ActionKey>>();
+  for (const p of actor.permissions ?? []) {
+    const actions = map.get(p.module) ?? new Set<ActionKey>();
+    for (const a of p.actions) actions.add(a);
+    map.set(p.module, actions);
+  }
+  return map;
 }
 
 // -----------------------------------------------------
@@ -194,8 +211,14 @@ export function getGrant(actor: Actor): ServiceGrant | undefined {
   return undefined;
 }
 
-export function can(actor: Actor, module: ModuleKey, _action: ActionKey = "view"): boolean {
+export function can(actor: Actor, module: ModuleKey, action: ActionKey = "view"): boolean {
   if (isSuperActor(actor)) return true;
+
+  // Permissions personnalisées en priorité
+  const custom = customPermissions(actor);
+  const customActions = custom.get(module);
+  if (customActions && customActions.has(action)) return true;
+
   if (actor.role === "SERVICE_ADMIN") {
     const grant = getGrant(actor);
     return grant ? grant.modules.includes(module) : false;
@@ -214,19 +237,23 @@ export function can(actor: Actor, module: ModuleKey, _action: ActionKey = "view"
 /** Liste des modules accessibles par l'acteur (utilisée par le menu admin). */
 export function moduleAccess(actor: Actor): ModuleKey[] {
   if (isSuperActor(actor)) return Object.values(MODULES);
+
+  const custom = customPermissions(actor);
+  const customModules = Array.from(custom.keys());
+
   if (actor.role === "SERVICE_ADMIN") {
     const grant = getGrant(actor);
-    if (!grant) return [];
+    if (!grant) return customModules;
     const extra: ModuleKey[] = [];
     if (grant.modules.includes("demarches") || grant.modules.includes("signalements")) {
       extra.push(MODULES.DEMARCHES, MODULES.SIGNALEMENTS);
     }
-    return Array.from(new Set([...grant.modules, ...extra]));
+    return Array.from(new Set([...grant.modules, ...extra, ...customModules])) as ModuleKey[];
   }
   if (actor.role === "EDITEUR") {
-    return ["contenus", "communication", "documents", "projets"];
+    return Array.from(new Set([...["contenus", "communication", "documents", "projets"], ...customModules])) as ModuleKey[];
   }
-  return [];
+  return customModules as ModuleKey[];
 }
 
 /** Périmètre des demandes : null = toutes, sinon liste de serviceSlug autorisés. */

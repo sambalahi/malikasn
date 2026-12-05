@@ -1,7 +1,10 @@
 "use client";
 
+"use client";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconPlus, IconTrash } from "@/components/icons";
+import { PhotoUploader } from "@/components/admin/photo-uploader";
 
 // ---------------------------------------------------------------
 // Éditeur générique de collections (CMS sans code)
@@ -9,14 +12,15 @@ import { IconPlus, IconTrash } from "@/components/icons";
 // ---------------------------------------------------------------
 
 export type FieldDef =
-  | { type: "text"; key: string; label: string; required?: boolean; placeholder?: string; autoSlug?: string }
+  | { type: "text"; key: string; label: string; required?: boolean; placeholder?: string; hint?: string; autoSlug?: string }
   | { type: "textarea"; key: string; label: string; rows?: number; hint?: string }
   | { type: "lines"; key: string; label: string; hint?: string }
   | { type: "number"; key: string; label: string; min?: number; max?: number }
   | { type: "date"; key: string; label: string }
   | { type: "select"; key: string; label: string; options?: string[]; fromCollection?: string; valueKey?: string; labelKey?: string }
   | { type: "tags"; key: string; label: string; hint?: string }
-  | { type: "boolean"; key: string; label: string };
+  | { type: "boolean"; key: string; label: string }
+  | { type: "image"; key: string; label: string; hint?: string };
 
 export interface CollectionConfig {
   key: string;
@@ -258,7 +262,7 @@ export function CollectionEditor({ config }: { config: CollectionConfig }) {
 
   function renderField(f: FieldDef) {
     const value = form?.[f.key];
-    const base = "rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30";
+    const base = "rounded-lg border border-slate-300 bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30";
 
     switch (f.type) {
       case "textarea":
@@ -343,22 +347,38 @@ export function CollectionEditor({ config }: { config: CollectionConfig }) {
               type="checkbox"
               checked={value === true}
               onChange={(e) => touch({ [f.key]: e.target.checked })}
-              className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
+              className="h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary"
             />
             {f.label}
           </label>
         );
+      case "image": {
+        const imgValue = typeof value === "string" ? value : "";
+        return (
+          <div className="space-y-2">
+            <PhotoUploader
+              value={imgValue || undefined}
+              onUpload={(path) => touch({ [f.key]: path })}
+              onRemove={() => touch({ [f.key]: "" })}
+            />
+            {f.hint && <p className="mt-1 text-xs text-slate-400">{f.hint}</p>}
+          </div>
+        );
+      }
       default:
         return (
-          <input
-            value={String(value ?? "")}
-            onChange={(e) => {
-              const patch: Partial<Row> = { [f.key]: e.target.value };
-              touch(patch);
-            }}
-            placeholder={f.placeholder}
-            className={`${base} w-full`}
-          />
+          <div>
+            <input
+              value={String(value ?? "")}
+              onChange={(e) => {
+                const patch: Partial<Row> = { [f.key]: e.target.value };
+                touch(patch);
+              }}
+              placeholder={f.placeholder}
+              className={`${base} w-full`}
+            />
+            {f.hint && <p className="mt-1 text-xs text-slate-400">{f.hint}</p>}
+          </div>
         );
     }
   }
@@ -386,10 +406,10 @@ export function CollectionEditor({ config }: { config: CollectionConfig }) {
 
       {status !== "idle" && (
         <div
-          className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+          className={`mt-4 rounded-xl border border-slate-200 px-4 py-3 text-sm ${
             status === "saved"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-red-200 bg-red-50 text-red-800"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+              : "border-red-200 bg-red-50 text-red-700"
           }`}
         >
           {message}
@@ -426,7 +446,7 @@ export function CollectionEditor({ config }: { config: CollectionConfig }) {
         </div>
       )}
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-surface">
         <table className="min-w-full divide-y divide-slate-200 text-sm">
           <thead className="bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
             <tr>
@@ -452,7 +472,7 @@ export function CollectionEditor({ config }: { config: CollectionConfig }) {
                 <td className="px-4 py-3 text-right">
                   <button
                     onClick={() => openEdit(index)}
-                    className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary-50"
+                    className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-50"
                     type="button"
                   >
                     Modifier

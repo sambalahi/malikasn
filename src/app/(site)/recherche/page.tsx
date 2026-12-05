@@ -21,7 +21,7 @@ export default async function RecherchePage({
         subtitle="Rechercher sur l'ensemble du portail : services, démarches, actualités, projets, documents…"
         crumbs={[{ label: "Recherche" }]}
       />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <SearchResults initialQuery={q ?? ""} />
       </section>
     </>

@@ -6,13 +6,13 @@ import type { EventItem } from "@/lib/data/events";
 import { Badge } from "@/components/ui/badge";
 import { IconCalendar, IconChevronLeft, IconChevronRight, IconMapPin, IconPlus } from "@/components/icons";
 
-const typeTone: Record<string, "primary" | "green" | "accent" | "blue" | "amber"> = {
+const typeTone: Record<string, "primary" | "green" | "accent" | "sunset" | "amber"> = {
   Réunion: "primary",
   Cérémonie: "accent",
   "Activité culturelle": "amber",
   "Activité sportive": "green",
-  Campagne: "blue",
-  "Consultation citoyenne": "blue",
+  Campagne: "sunset",
+  "Consultation citoyenne": "sunset",
   Événement: "amber",
 };
 
@@ -80,7 +80,7 @@ export function Calendar({
   return (
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex gap-1 rounded-full border border-slate-200 bg-white p-1">
+        <div className="flex gap-1 rounded-full border border-slate-200 bg-surface p-1">
           {(["list", "calendar"] as const).map((v) => (
             <button
               key={v}
@@ -95,7 +95,7 @@ export function Calendar({
           ))}
         </div>
         <p className="flex items-center gap-2 text-sm text-slate-500">
-          <IconCalendar className="h-4 w-4 text-primary" />
+          <IconCalendar className="h-4 w-4 text-primary-600" />
           Nombre d&apos;événements : {events.length}
         </p>
       </div>
@@ -152,7 +152,7 @@ export function Calendar({
               <IconChevronRight className="h-5 w-5" />
             </button>
           </div>
-          <div className="grid grid-cols-7 border-b border-slate-100 bg-white text-center">
+          <div className="grid grid-cols-7 border-b border-slate-100 bg-surface text-center">
             {dayNames.map((d) => (
               <div key={d} className="py-3 text-xs font-bold uppercase tracking-wider text-slate-400">
                 {d}
@@ -193,7 +193,7 @@ export function Calendar({
                           ev.preventDefault();
                           setView("list");
                         }}
-                        className="block truncate rounded bg-primary-100 px-1.5 py-0.5 text-[10px] font-semibold text-primary"
+                        className="block truncate rounded bg-primary-100 px-1.5 py-0.5 text-[10px] font-semibold text-primary-600"
                         title={e.title}
                       >
                         {e.time && `${e.time} · `}

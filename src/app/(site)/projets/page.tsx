@@ -8,7 +8,7 @@ import { getCollection } from "@/lib/data/site-store";
 import { Section } from "@/components/ui/section";
 import { IconArrowRight } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Les projets de Malika",
@@ -40,7 +40,7 @@ export default async function ProjetsPage() {
         crumbs={[{ label: "Projets" }]}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site space-y-16">
           <Reveal>
             <Section label="En cours de réalisation" title="Projets en cours" align="left" />

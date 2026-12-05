@@ -6,9 +6,10 @@ import { Reveal } from "@/components/widgets/reveal";
 import { demarches as fallbackDemarches } from "@/lib/data/demarches";
 import { getCollection } from "@/lib/data/site-store";
 import { Alert } from "@/components/ui/alert";
+import { NoticeDemarche } from "@/components/widgets/notice-demarche";
 import { IconArrowRight, IconCheck, IconClock, IconDocument, IconMail, IconMapPin, IconMoney, IconPhone } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -35,7 +36,7 @@ export default async function DemarcheDetailPage({ params }: { params: Promise<{
         icon={<IconDocument className="h-10 w-10" />}
       />
 
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_340px]">
           <div>
             <Reveal>
@@ -46,7 +47,7 @@ export default async function DemarcheDetailPage({ params }: { params: Promise<{
                     {i < d.steps.length - 1 && (
                       <span className="absolute left-[19px] top-10 h-full w-px bg-slate-200" />
                     )}
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-primary-50 font-bold text-primary">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-primary-50 font-bold text-primary-600">
                       {i + 1}
                     </span>
                     <div className="pt-2">
@@ -117,7 +118,7 @@ export default async function DemarcheDetailPage({ params }: { params: Promise<{
               </div>
             </Reveal>
             <Reveal delay={150}>
-              <Link href="/mes-demarches" className="btn-primary w-full">
+              <Link href={"/mes-demarches?service=" + d.serviceId} className="btn-primary w-full">
                 Préparer ma demande
                 <IconArrowRight className="h-4 w-4" />
               </Link>
@@ -128,6 +129,8 @@ export default async function DemarcheDetailPage({ params }: { params: Promise<{
           </aside>
         </div>
       </section>
+
+      <NoticeDemarche demarche={d} showForm />
     </>
   );
 }

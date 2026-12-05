@@ -1,13 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { ServiceWorkerRegister } from "@/components/widgets/service-worker-register";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://malika.sn"),
@@ -70,11 +63,21 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="apple-mobile-web-app-status-bar-style" content="#004D80" />
+        {/*
+          Thème clair / sombre appliqué avant le premier rendu :
+          choix de l'utilisateur s'il existe, sinon réglage du système.
+          Évite tout clignotement au chargement.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var c=localStorage.getItem("malika-theme");var s=c==="dark"||(c!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",s);e.setAttribute("data-theme",s?"dark":"light");}catch(x){}})();`,
+          }}
+        />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
         <a

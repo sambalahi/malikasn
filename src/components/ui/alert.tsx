@@ -16,32 +16,32 @@ type AlertProps = {
 
 const styles = {
   info: {
-    container: "border-primary-100 bg-gradient-to-r from-primary-50/80 to-primary-50/40",
-    icon: <IconInfo className="text-primary" />,
-    iconColor: "text-primary",
-    titleColor: "text-primary-900",
-    textColor: "text-primary-800",
+    container: "border-primary-100/40 bg-gradient-to-r from-primary-50/80 to-primary-50/40",
+    icon: <IconInfo className="text-primary-600" />,
+    iconColor: "text-primary-600",
+    titleColor: "text-primary-700",
+    textColor: "text-primary-700",
   },
   success: {
-    container: "border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-emerald-50/40",
+    container: "border-emerald-100/40 bg-gradient-to-r from-emerald-50/80 to-emerald-50/40",
     icon: <IconCheckCircle />,
     iconColor: "text-emerald-600",
-    titleColor: "text-emerald-900",
-    textColor: "text-emerald-800",
+    titleColor: "text-emerald-700",
+    textColor: "text-emerald-700",
   },
   warning: {
-    container: "border-amber-200 bg-gradient-to-r from-amber-50/80 to-amber-50/40",
+    container: "border-amber-200/40 bg-gradient-to-r from-amber-50/80 to-amber-50/40",
     icon: <IconAlertTriangle />,
     iconColor: "text-amber-600",
-    titleColor: "text-amber-900",
-    textColor: "text-amber-900/80",
+    titleColor: "text-amber-700",
+    textColor: "text-amber-700",
   },
   error: {
-    container: "border-red-200 bg-gradient-to-r from-red-50/80 to-red-50/40",
+    container: "border-red-200/40 bg-gradient-to-r from-red-50/80 to-red-50/40",
     icon: <IconAlertCircle />,
     iconColor: "text-red-600",
-    titleColor: "text-red-900",
-    textColor: "text-red-800",
+    titleColor: "text-red-700",
+    textColor: "text-red-700",
   },
 };
 

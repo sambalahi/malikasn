@@ -44,7 +44,7 @@ export const services: ServiceCat[] = [
     faq: [
       {
         q: "Quels sont les horaires d'ouverture du service d'état civil ?",
-        a: "Le service reçoit le public du lundi au vendredi de 8 h à 16 h. En période de forte affluence (rentrée scolaire, fin d'année), nous vous invitons à venir tôt.",
+        a: "Le service reçoit le public du lundi au vendredi de 8 h à 16 h. En période de forte affluence (rentrée scolaire, fin d'année), nous vous invitons à vous présenter tôt.",
       },
       {
         q: "Comment obtenir une copie d'acte de naissance ?",
@@ -93,7 +93,7 @@ export const services: ServiceCat[] = [
     faq: [
       {
         q: "Où payer mes taxes communales ?",
-        a: "Les taxes se règlent au bureau des recettes de la mairie pendant les heures d'ouverture. Un paiement numérique est en cours de préparation.",
+        a: "Les taxes se règlent au bureau des recettes de la mairie pendant les heures d'ouverture. Un justificatif de paiement est délivré par ce service.",
       },
     ],
   },

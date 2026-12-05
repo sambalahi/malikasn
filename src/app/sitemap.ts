@@ -7,7 +7,7 @@ import { type OrgNode } from "@/lib/data/organigramme";
 import { getOrgTree } from "@/lib/data/organigramme-store";
 import { getCollection } from "@/lib/data/site-store";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const baseUrl = "https://malika.sn";
 

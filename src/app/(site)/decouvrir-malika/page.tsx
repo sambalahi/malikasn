@@ -48,14 +48,14 @@ export default function DecouvrirMalikaPage() {
         crumbs={[{ label: "Découvrir Malika" }]}
       />
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-site space-y-16">
           <Reveal>
             <Section label="Le territoire" title="Les richesses de Malika" align="left" />
             <div className="grid gap-6 md:grid-cols-3">
               {spots.map((s) => (
                 <div key={s.title} className="card card-hover h-full p-7">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
                     <s.icon className="h-6 w-6" />
                   </span>
                   <h2 className="mt-4 text-xl font-extrabold text-slate-900">{s.title}</h2>
@@ -148,7 +148,7 @@ export default function DecouvrirMalikaPage() {
                     communautaires. La mairie vous renseigne.
                   </p>
                 </div>
-                <Link href="/contact" className="btn bg-white text-primary hover:bg-slate-50">
+                <Link href="/contact" className="btn-white">
                   Se renseigner
                   <IconArrowRight className="h-4 w-4" />
                 </Link>

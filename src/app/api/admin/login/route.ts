@@ -108,10 +108,16 @@ export async function POST(req: Request) {
       data: { role: user.role },
     });
 
-    // `secure` uniquement quand la requête arrive réellement en HTTPS (sinon le
-    // navigateur rejette le cookie en http://localhost ou derrière un proxy sans TLS).
+    // Cookie toujours sécurisé en production ; en dev on suit le proto pour localhost.
     const proto = req.headers.get("x-forwarded-proto");
-    const secure = proto ? proto.split(",")[0].trim().toLowerCase() === "https" : false;
+    const secureInProd = process.env.NODE_ENV === "production";
+    const secure = secureInProd
+      ? proto
+        ? proto.split(",")[0].trim().toLowerCase() === "https"
+        : true
+      : proto
+        ? proto.split(",")[0].trim().toLowerCase() === "https"
+        : false;
 
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
@@ -121,7 +127,8 @@ export async function POST(req: Request) {
       maxAge: SESSION_MAX_AGE_SECONDS,
     });
     return res;
-  } catch {
+  } catch (err) {
+    console.error("[LOGIN_ERROR]", err);
     return NextResponse.json(
       { error: "Service temporairement indisponible." },
       { status: 500 },

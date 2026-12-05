@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { unstable_cache, revalidateTag, revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import {
   DEFAULT_SITE_CONFIG,
@@ -28,6 +28,10 @@ export const CONTENT_KEYS = [
   "budget",
   "quartiers",
   "conseillers",
+  "anciens_maires",
+  "promos",
+  "alertes",
+  "commissions",
   "settings",
 ] as const;
 
@@ -110,33 +114,88 @@ async function readBudgets(): Promise<BudgetLine[]> {
   }));
 }
 
+// ---------- Lecture cacheée (limite les allers-retours base de données) ----------
+const getCachedArticles = unstable_cache(
+  async () => readArticles(),
+  ["malika-articles"],
+  { revalidate: 60, tags: ["content:articles", "content:all"] }
+);
+const getCachedEvents = unstable_cache(
+  async () => readEvents(),
+  ["malika-events"],
+  { revalidate: 60, tags: ["content:events", "content:all"] }
+);
+const getCachedProjets = unstable_cache(
+  async () => readProjets(),
+  ["malika-projets"],
+  { revalidate: 60, tags: ["content:projets", "content:all"] }
+);
+const getCachedDocuments = unstable_cache(
+  async () => readDocuments(),
+  ["malika-documents"],
+  { revalidate: 60, tags: ["content:documents", "content:all"] }
+);
+const getCachedServices = unstable_cache(
+  async () => readServices(),
+  ["malika-services"],
+  { revalidate: 300, tags: ["content:services", "content:all"] }
+);
+const getCachedDemarches = unstable_cache(
+  async () => readDemarches(),
+  ["malika-demarches"],
+  { revalidate: 300, tags: ["content:demarches", "content:all"] }
+);
+const getCachedBudgets = unstable_cache(
+  async () => readBudgets(),
+  ["malika-budgets"],
+  { revalidate: 300, tags: ["content:budget", "content:all"] }
+);
+
+const getCachedSiteData = unstable_cache(
+  async (key: string) => {
+    const row = await prisma.siteData.findUnique({ where: { key } });
+    return row?.data ?? null;
+  },
+  ["malika-site-data"],
+  { revalidate: 60, tags: ["content:site-data", "content:all"] }
+);
+
 export async function getCollection<T>(key: ContentKey, fallback: T): Promise<T> {
   try {
     switch (key) {
       case "articles":
-        return (await readArticles()) as unknown as T;
+        return (await getCachedArticles()) as unknown as T;
       case "events":
-        return (await readEvents()) as unknown as T;
+        return (await getCachedEvents()) as unknown as T;
       case "projets":
-        return (await readProjets()) as unknown as T;
+        return (await getCachedProjets()) as unknown as T;
       case "documents":
-        return (await readDocuments()) as unknown as T;
+        return (await getCachedDocuments()) as unknown as T;
       case "services":
-        return (await readServices()) as unknown as T;
+        return (await getCachedServices()) as unknown as T;
       case "demarches":
-        return (await readDemarches()) as unknown as T;
+        return (await getCachedDemarches()) as unknown as T;
       case "budget":
-        return (await readBudgets()) as unknown as T;
+        return (await getCachedBudgets()) as unknown as T;
       case "quartiers":
+      case "anciens_maires":
+      case "promos":
+      case "alertes":
       case "conseillers": {
-        const row = await prisma.siteData.findUnique({ where: { key } });
-        const parsed = parseData(row?.data);
+        const raw = await getCachedSiteData(key);
+        const parsed = parseData(raw);
+        if (Array.isArray(parsed)) return parsed as unknown as T;
+        return fallback;
+      }
+      case "commissions": {
+        const raw = await getCachedSiteData(key);
+        const parsed = parseData(raw);
         if (Array.isArray(parsed)) return parsed as unknown as T;
         return fallback;
       }
       case "settings": {
-        const row = await prisma.siteData.findUnique({ where: { key: "settings" } });
-        const parsed = parseData<SiteConfig>(row?.data);
+        const raw = await getCachedSiteData("settings");
+        const parsed = parseData<SiteConfig>(raw);
         if (parsed) return parsed as unknown as T;
         return fallback;
       }
@@ -471,41 +530,63 @@ async function writeSettings(data: unknown): Promise<void> {
 }
 
 export async function writeCollection<T>(key: ContentKey, data: T): Promise<void> {
-  if (key === "settings") {
-    await writeSettings(data);
-    return;
-  }
-  const items = Array.isArray(data) ? data : [];
-  switch (key) {
-    case "articles":
-      await writeArticles(items);
+  try {
+    if (key === "settings") {
+      await writeSettings(data);
       return;
-    case "events":
-      await writeEvents(items);
-      return;
-    case "projets":
-      await writeProjets(items);
-      return;
-    case "documents":
-      await writeDocuments(items);
-      return;
-    case "services":
-      await writeServices(items);
-      return;
-    case "demarches":
-      await writeDemarches(items);
-      return;
-    case "budget":
-      await writeBudgets(items as BudgetLine[]);
-      return;
-    case "quartiers":
-    case "conseillers":
-      await prisma.siteData.upsert({
-        where: { key },
-        update: { data: JSON.stringify(items) },
-        create: { key, data: JSON.stringify(items) },
-      });
-      return;
+    }
+    const items = Array.isArray(data) ? data : [];
+    switch (key) {
+      case "articles":
+        await writeArticles(items);
+        return;
+      case "events":
+        await writeEvents(items);
+        return;
+      case "projets":
+        await writeProjets(items);
+        return;
+      case "documents":
+        await writeDocuments(items);
+        return;
+      case "services":
+        await writeServices(items);
+        return;
+      case "demarches":
+        await writeDemarches(items);
+        return;
+      case "budget":
+        await writeBudgets(items as BudgetLine[]);
+        return;
+      case "quartiers":
+      case "anciens_maires":
+      case "promos":
+      case "alertes":
+      case "conseillers":
+        await prisma.siteData.upsert({
+          where: { key },
+          update: { data: JSON.stringify(items) },
+          create: { key, data: JSON.stringify(items) },
+        });
+        return;
+    }
+  } finally {
+    const cacheTag =
+      key === "settings" ||
+      key === "quartiers" ||
+      key === "conseillers" ||
+      key === "anciens_maires" ||
+      key === "promos" ||
+      key === "alertes"
+        ? "content:site-data"
+        : `content:${key}`;
+    try {
+      revalidateTag(cacheTag);
+      revalidateTag("content:all");
+      revalidatePath("/", "layout");
+    } catch {
+      // ignore hors contexte de requête
+    }
   }
 }
 

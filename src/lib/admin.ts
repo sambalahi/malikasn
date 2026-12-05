@@ -30,11 +30,13 @@ export interface AdminSession {
 export interface AdminDemande {
   id: string;
   trackingCode: string;
+  serviceSlug?: string;
   serviceName: string;
   fullName: string;
   phone: string;
-  email?: string;
-  description?: string;
+  email?: string | null;
+  description?: string | null;
+  attachments?: string | string[] | null;
   status: string;
   createdAt: string;
 }
@@ -44,9 +46,11 @@ export interface AdminSignalement {
   trackingCode: string;
   category: string;
   description: string;
-  location?: string;
+  location?: string | null;
+  photo?: string | null;
   fullName: string;
   phone: string;
+  email?: string | null;
   status: string;
   createdAt: string;
 }

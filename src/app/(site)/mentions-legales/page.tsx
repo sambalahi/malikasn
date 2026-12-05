@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/widgets/reveal";
 import Link from "next/link";
+import { coordonnees } from "@/lib/data/commune";
+import { MAIRE } from "@/lib/data/institution";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -16,25 +18,20 @@ export default function MentionsLegalesPage() {
         subtitle="Informations légales du portail officiel de la Commune de Malika."
         crumbs={[{ label: "Mentions légales" }]}
       />
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site max-w-3xl space-y-8">
-          <Reveal>
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-5 text-sm text-amber-800">
-              Les coordonnées entre crochets doivent être complétées par la municipalité avant la
-              mise en production du portail.
-            </div>
-          </Reveal>
-
           <Reveal>
             <section>
               <h2 className="text-xl font-extrabold text-slate-900">Éditeur du site</h2>
               <p className="mt-2 text-slate-600">
-                Le présent portail est édité par la Commune de Malika, [Adresse officielle à
-                renseigner], représentée par Monsieur le Maire, [Nom du Maire à renseigner].
+                Le présent portail est édité par la Commune de Malika, {coordonnees.adresse},{" "}
+                {coordonnees.adresse2}, représentée par Monsieur le Maire, {MAIRE.name}.
               </p>
               <p className="mt-2 text-slate-600">
-                Directeur de la publication : [Nom et fonction du directeur de la publication à
-                renseigner].
+                Directeur de la publication : Monsieur le Maire de la Commune de Malika.
+              </p>
+              <p className="mt-2 text-slate-600">
+                Contact : {coordonnees.email} — {coordonnees.telephone[0]} — {coordonnees.horaires}.
               </p>
             </section>
           </Reveal>
@@ -43,8 +40,8 @@ export default function MentionsLegalesPage() {
             <section>
               <h2 className="text-xl font-extrabold text-slate-900">Hébergement</h2>
               <p className="mt-2 text-slate-600">
-                Le site est hébergé par : [Hébergeur à renseigner] — [Adresse et coordonnées de
-                l&apos;hébergeur].
+                Le site est hébergé par Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789,
+                États-Unis — https://vercel.com.
               </p>
             </section>
           </Reveal>
@@ -66,11 +63,11 @@ export default function MentionsLegalesPage() {
               <p className="mt-2 text-slate-600">
                 Les données collectées sur ce portail font l&apos;objet d&apos;un traitement conforme à la
                 Loi n° 2008-12 du 25 janvier 2008. Consultez notre{" "}
-                <Link href="/politique-de-confidentialite" className="font-semibold text-primary underline">
+                <Link href="/politique-de-confidentialite" className="font-semibold text-primary-600 underline">
                   politique de confidentialité
                 </Link>{" "}
                 et notre{" "}
-                <Link href="/politique-cookies" className="font-semibold text-primary underline">
+                <Link href="/politique-cookies" className="font-semibold text-primary-600 underline">
                   politique de cookies
                 </Link>
                 .

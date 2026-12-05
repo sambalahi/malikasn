@@ -1,0 +1,109 @@
+   Ôû▓ Next.js 15.5.25
+   - Environments: .env.local, .env
+
+   Creating an optimized production build ...
+ Ô£ô Compiled successfully in 36.3s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/71) ...
+   Generating static pages (17/71) 
+   Generating static pages (35/71) 
+   Generating static pages (53/71) 
+ Ô£ô Generating static pages (71/71)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                             Size  First Load JS  Revalidate  Expire
+Ôöî Ôùï /                                                  975 B         113 kB          1m      1y
+Ôö£ Ôùï /_not-found                                        186 B         103 kB
+Ôö£ Ôùï /accessibilite                                     975 B         108 kB          1m      1y
+Ôö£ ãÆ /actualites                                        975 B         113 kB
+Ôö£ ãÆ /actualites/[slug]                                 177 B         112 kB
+Ôö£ Ôùï /admin                                             186 B         103 kB
+Ôö£ ãÆ /admin/audit                                     3.14 kB         109 kB
+Ôö£ Ôùï /admin/budget                                    3.77 kB         109 kB
+Ôö£ Ôùï /admin/contenus                                    21 kB         132 kB
+Ôö£ Ôùï /admin/dashboard                                  2.9 kB         112 kB
+Ôö£ Ôùï /admin/dossiers                                  4.25 kB         110 kB
+Ôö£ Ôùï /admin/login                                     3.68 kB         113 kB
+Ôö£ ãÆ /admin/medias                                    3.31 kB         114 kB
+Ôö£ Ôùï /admin/organigramme                              10.4 kB         125 kB
+Ôö£ Ôùï /admin/parametres                                3.46 kB         107 kB
+Ôö£ ãÆ /admin/utilisateurs                              6.47 kB         112 kB
+Ôö£ Ôùï /agenda                                          3.01 kB         112 kB          1m      1y
+Ôö£ ãÆ /api/admin/audit                                   186 B         103 kB
+Ôö£ ãÆ /api/admin/login                                   186 B         103 kB
+Ôö£ ãÆ /api/admin/logout                                  186 B         103 kB
+Ôö£ ãÆ /api/admin/me                                      186 B         103 kB
+Ôö£ ãÆ /api/admin/media                                   186 B         103 kB
+Ôö£ ãÆ /api/admin/users                                   186 B         103 kB
+Ôö£ ãÆ /api/demandes                                      186 B         103 kB
+Ôö£ ãÆ /api/demandes/[id]                                 186 B         103 kB
+Ôö£ ãÆ /api/messages                                      186 B         103 kB
+Ôö£ ãÆ /api/organigramme                                  186 B         103 kB
+Ôö£ ãÆ /api/search                                        186 B         103 kB
+Ôö£ ãÆ /api/signalements                                  186 B         103 kB
+Ôö£ ãÆ /api/signalements/[id]                             186 B         103 kB
+Ôö£ ãÆ /api/signalements/photo                            186 B         103 kB
+Ôö£ ãÆ /api/site-data                                     186 B         103 kB
+Ôö£ Ôùï /contact                                         6.55 kB         116 kB          1m      1y
+Ôö£ Ôùï /decouvrir-malika                                1.36 kB         108 kB          1m      1y
+Ôö£ Ôùï /demarches                                          1 kB         108 kB          1m      1y
+Ôö£ ãÆ /demarches/[slug]                                3.18 kB         120 kB
+Ôö£ Ôùï /entreprises                                        1 kB         108 kB          1m      1y
+Ôö£ Ôùï /icon.png                                            0 B            0 B
+Ôö£ Ôùï /institution                                        1 kB         108 kB          1m      1y
+Ôö£ Ôùï /institution/adjoints                              965 B         113 kB          1m      1y
+Ôö£ ãÆ /institution/commission/[id]                     3.63 kB         118 kB
+Ôö£ Ôùï /institution/commissions                           188 B         113 kB          1m      1y
+Ôö£ Ôùï /institution/conseil-municipal                     194 B         118 kB          1m      1y
+Ôö£ Ôùï /institution/maire                                 975 B         113 kB          1m      1y
+Ôö£ Ôùï /institution/organigramme                        4.42 kB         119 kB          1m      1y
+Ôö£ ãÆ /institution/organigramme/fiche-de-poste/[slug]    975 B         113 kB
+Ôö£ Ôùï /institution/services                              975 B         113 kB          1m      1y
+Ôö£ Ôùï /la-commune                                         1 kB         108 kB          1m      1y
+Ôö£ Ôùï /la-commune/chiffres-cles                          975 B         108 kB          1m      1y
+Ôö£ Ôùï /la-commune/geographie                           2.17 kB         109 kB          1m      1y
+Ôö£ Ôùï /la-commune/histoire                               956 B         113 kB          1m      1y
+Ôö£ Ôùï /la-commune/mot-du-maire                           975 B         108 kB          1m      1y
+Ôö£ Ôùï /la-commune/quartiers                              965 B         113 kB          1m      1y
+Ôö£ Ôùï /mentions-legales                                   1 kB         108 kB          1m      1y
+Ôö£ ãÆ /mes-demarches                                     187 B         117 kB
+Ôö£ Ôùï /mes-demarches/suivi                             4.36 kB         113 kB          1m      1y
+Ôö£ Ôùï /plan-du-site                                       1 kB         108 kB          1m      1y
+Ôö£ Ôùï /politique-cookies                                  1 kB         108 kB          1m      1y
+Ôö£ Ôùï /politique-de-confidentialite                       1 kB         108 kB          1m      1y
+Ôö£ Ôùï /projets                                           975 B         113 kB          1m      1y
+Ôö£ ãÆ /projets/[slug]                                    965 B         113 kB
+Ôö£ ãÆ /recherche                                       2.44 kB         112 kB
+Ôö£ Ôùï /robots.txt                                        186 B         103 kB
+Ôö£ Ôùï /services                                           1 kB         108 kB          1m      1y
+Ôö£ ãÆ /services/[slug]                                 1.48 kB         111 kB
+Ôö£ Ôùï /signalement                                     6.18 kB         115 kB          1m      1y
+Ôö£ Ôùï /signalement/suivi                               4.51 kB         114 kB          1m      1y
+Ôö£ Ôùï /sitemap.xml                                       186 B         103 kB          1m      1y
+Ôö£ Ôùï /transparence                                     4.5 kB         114 kB          1m      1y
+Ôö£ Ôùï /transparence/arretes                              975 B         108 kB          1m      1y
+Ôö£ Ôùï /transparence/budget                               975 B         108 kB          1m      1y
+Ôö£ Ôùï /transparence/deliberations                        975 B         108 kB          1m      1y
+Ôö£ Ôùï /transparence/documents                            165 B         107 kB          1m      1y
+Ôö£ Ôùï /transparence/marches-publics                      975 B         108 kB          1m      1y
+Ôö£ Ôùï /transparence/rapports                             975 B         108 kB          1m      1y
+Ôö£ Ôùï /vie-locale                                         1 kB         108 kB          1m      1y
+Ôö£ Ôùï /vie-locale/culture                                 1 kB         108 kB          1m      1y
+Ôö£ Ôùï /vie-locale/economie                                1 kB         108 kB          1m      1y
+Ôö£ Ôùï /vie-locale/environnement                           1 kB         108 kB          1m      1y
+Ôö£ Ôùï /vie-locale/femmes                                  1 kB         108 kB          1m      1y
+Ôö£ Ôùï /vie-locale/jeunesse                                1 kB         108 kB          1m      1y
+Ôöö Ôùï /vie-locale/sport                                   1 kB         108 kB          1m      1y
++ First Load JS shared by all                         103 kB
+  Ôö£ chunks/1255-7316b50163a428e6.js                  46.4 kB
+  Ôö£ chunks/4bd1b696-f785427dddbba9fb.js              54.2 kB
+  Ôöö other shared chunks (total)                      2.54 kB
+
+
+ãÆ Middleware                                         34.5 kB
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+

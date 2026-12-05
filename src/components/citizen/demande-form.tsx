@@ -5,28 +5,38 @@ import { useRouter } from "next/navigation";
 import { Input, Textarea, Select, Checkbox } from "@/components/ui/form";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { IconArrowRight, IconCheckCircle } from "@/components/icons";
+import { IconArrowRight, IconCheck, IconCheckCircle } from "@/components/icons";
 import { services as staticServices } from "@/lib/data/services";
+import { demarches as staticDemarches } from "@/lib/data/demarches";
 
 interface ServiceOption {
   id: string;
   name: string;
 }
 
-export function DemandeForm({ preSelected }: { preSelected?: string }) {
+export function DemandeForm({
+  preSelected,
+  preSelectedDemarche,
+}: {
+  preSelected?: string;
+  preSelectedDemarche?: string;
+}) {
   const router = useRouter();
+  const initialDemarche = preSelectedDemarche
+    ? staticDemarches.find((d) => d.slug === preSelectedDemarche)
+    : undefined;
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{ code: string; submitted: boolean } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [availableServices, setAvailableServices] = useState<ServiceOption[]>(staticServices);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [form, setForm] = useState({
-    serviceSlug: preSelected ?? "",
+    serviceSlug: preSelected ?? initialDemarche?.serviceId ?? "",
     serviceName: "",
     fullName: "",
     phone: "",
     email: "",
-    description: "",
+    description: initialDemarche ? `Objet : ${initialDemarche.title}` : "",
     consent: false,
   });
 
@@ -148,6 +158,21 @@ export function DemandeForm({ preSelected }: { preSelected?: string }) {
           Remplissez le formulaire pour préparer votre démarche auprès de la mairie de Malika.
         </p>
 
+        {initialDemarche && (
+          <div className="mt-4 rounded-xl border border-primary/15 bg-primary-50/50 px-4 py-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-primary-600">
+              Démarche sélectionnée
+            </p>
+            <p className="mt-1 text-sm font-semibold text-slate-900">
+              {initialDemarche.title}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-600">
+              {(initialDemarche.requiredDocuments ?? []).length} pièces à fournir ·{" "}
+              {initialDemarche.timeline}
+            </p>
+          </div>
+        )}
+
         {submitError && (
           <Alert variant="error" title="Transmission impossible" className="mt-6">
             {submitError}
@@ -207,12 +232,29 @@ export function DemandeForm({ preSelected }: { preSelected?: string }) {
         />
 
         <div>
-          <span className="mb-1.5 block text-sm font-medium text-slate-700">Pièces justificatives</span>
-          <p className="text-xs text-slate-500">
-            Vous fournirez les pièces justificatives (pièce d&apos;identité, justificatif de domicile,
-            actes d&apos;état civil…) lors de votre passage au guichet du service concerné. La liste
-            précise figure sur la fiche du service.
-          </p>
+          <span className="mb-1.5 block text-sm font-medium text-slate-700">
+            Pièces justificatives
+          </span>
+          {initialDemarche ? (
+            <ul className="space-y-1.5 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
+              {(initialDemarche.requiredDocuments ?? []).map((doc) => (
+                <li
+                  key={doc}
+                  className="flex items-start gap-2 text-xs leading-relaxed text-slate-600"
+                >
+                  <IconCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  {doc}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-xs text-slate-500">
+              Vous fournirez les pièces justificatives (pièce d&apos;identité,
+              justificatif de domicile, actes d&apos;état civil…) lors de votre
+              passage au guichet du service concerné. La liste précise figure
+              sur la fiche du service.
+            </p>
+          )}
         </div>
 
         <Checkbox
@@ -227,9 +269,8 @@ export function DemandeForm({ preSelected }: { preSelected?: string }) {
           </p>
         )}
 
-        <Button type="submit" disabled={submitting} fullWidth size="lg">
-          {submitting ? "Enregistrement…" : "Envoyer ma demande"}
-          {!submitting && <IconArrowRight className="h-4 w-4" />}
+<Button type="submit" loading={submitting} fullWidth size="lg">
+          Envoyer ma demande
         </Button>
 
         <p className="text-center text-xs text-slate-400">

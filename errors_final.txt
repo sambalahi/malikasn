@@ -1,0 +1,1 @@
+src/app/(site)/page.tsx(142,9): error TS1005: '}' expected.

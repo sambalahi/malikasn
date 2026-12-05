@@ -90,7 +90,7 @@ function OrgTreeNode({
               cardWidth,
               isRoot
                 ? "border-primary bg-gradient-to-br from-primary via-primary-700 to-primary-900 text-white shadow-lg shadow-primary/20"
-                : "border-slate-200 bg-white hover:border-primary/40",
+                : "border-slate-200 bg-surface hover:border-primary/40",
               isHighlight && "ring-2 ring-amber-400 ring-offset-2",
               !node.visible && "opacity-40"
             )}
@@ -117,7 +117,7 @@ function OrgTreeNode({
               <span
                 className={cn(
                   "mb-0.5 flex items-center justify-center rounded-lg text-[10px] font-bold",
-                  depth === 1 ? "h-8 w-8 bg-primary/10 text-primary" : "h-6 w-6 bg-slate-100 text-slate-400"
+                  depth === 1 ? "h-8 w-8 bg-primary/10 text-primary-600" : "h-6 w-6 bg-slate-100 text-slate-400"
                 )}
               >
                 N{depth}
@@ -146,7 +146,7 @@ function OrgTreeNode({
             className={cn(
               "mt-2 flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors print:hidden",
               isExpanded
-                ? "border-primary/30 bg-primary/5 text-primary"
+                ? "border-primary/30 bg-primary/5 text-primary-600"
                 : "border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300"
             )}
             aria-label={isExpanded ? "Réduire" : "Développer"}
@@ -247,7 +247,7 @@ export function OrgChartTree({ initialTree }: { initialTree: OrgNode }) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Rechercher un service, une mission…"
             aria-label="Rechercher un poste dans l'organigramme"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10"
+            className="w-full rounded-xl border border-slate-200 bg-surface py-2.5 pl-10 pr-4 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10"
           />
         </div>
         <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-slate-400">
@@ -274,7 +274,7 @@ export function OrgChartTree({ initialTree }: { initialTree: OrgNode }) {
       </div>
 
       {/* Tree */}
-      <div className="org-tree rounded-2xl border border-slate-100 bg-gradient-to-b from-slate-50/60 to-white p-4 sm:p-6 lg:p-10">
+      <div className="org-tree rounded-2xl border border-slate-100 bg-gradient-to-b from-slate-50/60 to-surface p-4 sm:p-6 lg:p-10">
         <ul className="org-children org-tree-root flex justify-center">
           <OrgTreeNode
             node={filteredTree}

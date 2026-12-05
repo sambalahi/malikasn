@@ -32,7 +32,7 @@ export const events: EventItem[] = [
     time: "10:00",
     location: "Mairie de Malika — Salle du Conseil",
     description:
-      "Session ordinaire du Conseil municipal. Les points à l'ordre du jour seront publiés avant la tenue de la session.",
+      "Session ordinaire du Conseil municipal. Les points à l'ordre du jour sont publiés avant la tenue de la session.",
   },
   {
     id: "nettoiement-communal-01",

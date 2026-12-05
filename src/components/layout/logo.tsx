@@ -30,7 +30,7 @@ export function Logo({
           className={cn(
             "truncate text-base font-extrabold tracking-tight transition-colors sm:text-lg",
             variant === "dark"
-              ? "text-slate-900 group-hover:text-primary"
+              ? "text-slate-900 group-hover:text-primary-600"
               : "text-white"
           )}
         >
@@ -39,7 +39,7 @@ export function Logo({
         <span
           className={cn(
             "truncate text-[10px] font-medium uppercase tracking-[0.14em]",
-            variant === "dark" ? "text-primary" : "text-primary-200"
+            variant === "dark" ? "text-primary-600" : "text-primary-200"
           )}
         >
           

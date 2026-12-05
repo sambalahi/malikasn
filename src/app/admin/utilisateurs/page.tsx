@@ -8,5 +8,5 @@ export default async function UtilisateursPage() {
   const ctx = await getAdminContext();
   if (!ctx) return redirect("/admin/login");
   if (!ctx.isSuper) return redirect("/admin/dashboard");
-  return <UsersAdmin />;
+  return <UsersAdmin isSuper={ctx.isSuper} />;
 }

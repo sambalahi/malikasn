@@ -11,16 +11,21 @@ import { projets } from "@/lib/data/projets";
 import { documents, documentCategories } from "@/lib/data/documents";
 import { services } from "@/lib/data/services";
 import { demarches } from "@/lib/data/demarches";
-import { quartiers } from "@/lib/data/commune";
-import { conseillers } from "@/lib/data/institution";
+import { quartiers, anciensMaires } from "@/lib/data/commune";
+import { promos } from "@/lib/data/promos";
+import { alertes } from "@/lib/data/alertes";
+import { conseillers, commissions, type Commission } from "@/lib/data/institution";
 import {
+  IconAlertTriangle,
   IconBriefcase,
   IconCalendar,
   IconDocument,
+  IconHistory,
   IconHome,
   IconMap,
   IconMegaphone,
   IconRepeat,
+  IconStar,
   IconUsers,
 } from "@/components/icons";
 
@@ -56,7 +61,7 @@ function buildConfigs(): Record<string, CollectionConfig> {
       { type: "select", key: "category", label: "Catégorie", options: newsCategories },
       { type: "date", key: "date", label: "Date" },
       { type: "text", key: "author", label: "Auteur" },
-      { type: "text", key: "image", label: "Image (URL /images/…)", placeholder: "/images/…" },
+      { type: "image", key: "image", label: "Image de l'article", hint: "Photo d'illustration pour l'actualité" },
       { type: "textarea", key: "excerpt", label: "Résumé", rows: 3 },
       { type: "textarea", key: "content", label: "Contenu (HTML)", rows: 12, hint: "<p>…</p>, <h2>…</h2>, <ul><li>…</li></ul>" },
       { type: "tags", key: "tags", label: "Tags" },
@@ -87,7 +92,7 @@ function buildConfigs(): Record<string, CollectionConfig> {
       { type: "date", key: "date", label: "Date" },
       { type: "text", key: "time", label: "Heure" },
       { type: "text", key: "location", label: "Lieu" },
-      { type: "text", key: "image", label: "Image (URL /images/…)" },
+      { type: "image", key: "image", label: "Image de l'événement", hint: "Photo d'illustration pour l'événement" },
       { type: "textarea", key: "description", label: "Description", rows: 5 },
     ],
   };
@@ -128,7 +133,7 @@ function buildConfigs(): Record<string, CollectionConfig> {
       { type: "text", key: "budget", label: "Budget" },
       { type: "text", key: "timeline", label: "Période" },
       { type: "text", key: "supervisor", label: "Service responsable" },
-      { type: "text", key: "image", label: "Image (URL /images/…)" },
+      { type: "image", key: "image", label: "Image du projet", hint: "Photo d'illustration du projet" },
       { type: "textarea", key: "description", label: "Description", rows: 5 },
       { type: "tags", key: "partners", label: "Partenaires" },
     ],
@@ -162,6 +167,7 @@ function buildConfigs(): Record<string, CollectionConfig> {
       { type: "text", key: "fileSize", label: "Taille (ex. 1,8 Mo)" },
       { type: "number", key: "size", label: "Taille en Ko" },
       { type: "text", key: "downloadUrl", label: "Lien de téléchargement" },
+      { type: "image", key: "image", label: "Image de couverture", hint: "Vignette affichée sur le portail" },
       { type: "textarea", key: "description", label: "Description", rows: 3 },
     ],
   };
@@ -200,6 +206,7 @@ function buildConfigs(): Record<string, CollectionConfig> {
       { type: "text", key: "location", label: "Lieu" },
       { type: "text", key: "hours", label: "Horaires" },
       { type: "text", key: "contactDepartment", label: "Service contact" },
+      { type: "image", key: "image", label: "Image du service", hint: "Illustration du service municipal" },
     ],
   };
 
@@ -245,6 +252,7 @@ function buildConfigs(): Record<string, CollectionConfig> {
       { type: "text", key: "email", label: "Email" },
       { type: "text", key: "department", label: "Service" },
       { type: "text", key: "location", label: "Lieu" },
+      { type: "image", key: "image", label: "Image de la démarche", hint: "Illustration de la démarche" },
     ],
     sourceCollections: ["services"],
     sourcesFallback: { services },
@@ -276,7 +284,7 @@ function buildConfigs(): Record<string, CollectionConfig> {
       { type: "textarea", key: "description", label: "Description", rows: 4 },
       { type: "text", key: "population", label: "Population", placeholder: "ex. ≈ 5 200 habitants" },
       { type: "text", key: "superficie", label: "Superficie", placeholder: "ex. ≈ 0,8 km²" },
-      { type: "text", key: "image", label: "Image (URL /images/…)", placeholder: "/images/…" },
+      { type: "image", key: "image", label: "Image du quartier", hint: "Photo du quartier sur le portail" },
       { type: "textarea", key: "infrastructure", label: "Équipements & infrastructures", rows: 3 },
       { type: "lines", key: "landmarks", label: "Lieux emblématiques (un par ligne)" },
       { type: "text", key: "phone", label: "Téléphone (point de contact)", placeholder: "+221 77 …" },
@@ -324,6 +332,162 @@ function buildConfigs(): Record<string, CollectionConfig> {
     ],
   };
 
+  const anciensMairesConfig: CollectionConfig = {
+    key: "anciens_maires",
+    singular: "ancien maire",
+    titleKey: "name",
+    subtitleKey: "debut",
+    fallback: anciensMaires,
+    makeNew: () => ({
+      name: "",
+      role: "Maire de Malika",
+      photo: "",
+      debut: "",
+      fin: "",
+      delegation: "",
+      party: "",
+      sortOrder: anciensMaires.length + 1,
+    }),
+    validate: (r) => {
+      if (!String(r.name ?? "").trim()) return "Le nom de l'ancien maire est obligatoire.";
+      if (!String(r.debut ?? "").trim()) return "La date de début de fonction est obligatoire.";
+      return null;
+    },
+    fields: [
+      { type: "text", key: "name", label: "Nom complet", required: true },
+      { type: "text", key: "role", label: "Fonction", placeholder: "Maire de Malika" },
+      { type: "text", key: "debut", label: "Début de fonction", placeholder: "ex. 1996" },
+      { type: "text", key: "fin", label: "Fin de fonction", placeholder: "ex. 2002" },
+      {
+        type: "image",
+        key: "photo",
+        label: "Photo officielle",
+        hint: "Portrait de l'ancien maire, affiché dans la rubrique Histoire",
+      },
+      { type: "text", key: "party", label: "Parti / liste", placeholder: "ex. Liste Malika" },
+      {
+        type: "textarea",
+        key: "delegation",
+        label: "Biographie / actions marquantes",
+        rows: 4,
+        hint: "Travaux et actions du mandat",
+      },
+      { type: "number", key: "sortOrder", label: "Ordre d'affichage", min: 0 },
+    ],
+  };
+
+  const promosConfig: CollectionConfig = {
+    key: "promos",
+    singular: "bandeau",
+    titleKey: "title",
+    subtitleKey: "location",
+    fallback: promos,
+    makeNew: () => ({
+      title: "",
+      badge: "Événement phare",
+      date: today(),
+      dateLabel: "",
+      location: "",
+      organizer: "",
+      description: "",
+      image: "",
+      link: "",
+      linkLabel: "En savoir plus",
+      sortOrder: promos.length + 1,
+    }),
+    validate: (r) => {
+      if (!String(r.title ?? "").trim()) return "Le titre de l'événement est obligatoire.";
+      return null;
+    },
+    fields: [
+      { type: "text", key: "title", label: "Titre de l'événement", required: true },
+      {
+        type: "text",
+        key: "badge",
+        label: "Mention (badge)",
+        placeholder: "Événement phare",
+        hint: "Type de l'annonce. La mention « Publicité » est affichée automatiquement sur le bandeau.",
+      },
+      { type: "date", key: "date", label: "Date" },
+      {
+        type: "text",
+        key: "dateLabel",
+        label: "Libellé de date (si plusieurs jours)",
+        placeholder: "ex. 12 – 14 juin 2026",
+      },
+      { type: "text", key: "location", label: "Lieu", placeholder: "ex. Place de la Mairie, Malika" },
+      { type: "text", key: "organizer", label: "Organisateur", placeholder: "ex. Commune de Malika" },
+      {
+        type: "image",
+        key: "image",
+        label: "Visuel de l'événement",
+        hint: "Image affichée dans le bandeau publicitaire de l'accueil",
+      },
+      { type: "textarea", key: "description", label: "Description", rows: 4 },
+      {
+        type: "text",
+        key: "link",
+        label: "Lien (URL)",
+        placeholder: "ex. https://… ou /agenda",
+        hint: "Lien vers la page de l'événement, la billetterie ou l'inscription",
+      },
+      { type: "text", key: "linkLabel", label: "Libellé du bouton", placeholder: "En savoir plus" },
+      { type: "number", key: "sortOrder", label: "Ordre d'affichage", min: 0 },
+    ],
+  };
+
+  const alertesConfig: CollectionConfig = {
+    key: "alertes",
+    singular: "alerte",
+    titleKey: "title",
+    subtitleKey: "type",
+    fallback: alertes,
+    makeNew: () => ({
+      title: "",
+      message: "",
+      type: "IMPORTANT",
+      date: today(),
+      link: "",
+      linkLabel: "En savoir plus",
+      active: true,
+    }),
+    validate: (r) => {
+      if (!String(r.title ?? "").trim()) return "Le titre de l'alerte est obligatoire.";
+      if (!String(r.message ?? "").trim()) return "Le message de l'alerte est obligatoire.";
+      return null;
+    },
+    fields: [
+      { type: "text", key: "title", label: "Titre de l'alerte", required: true },
+      {
+        type: "textarea",
+        key: "message",
+        label: "Message",
+        rows: 3,
+        hint: "Texte court affiché dans la notification",
+      },
+      {
+        type: "select",
+        key: "type",
+        label: "Niveau",
+        options: ["URGENT", "IMPORTANT", "INFO"],
+      },
+      { type: "date", key: "date", label: "Date de publication" },
+      {
+        type: "text",
+        key: "link",
+        label: "Lien (URL)",
+        placeholder: "ex. /actualites/alerte-inondation",
+        hint: "Page de détail ou site externe",
+      },
+      { type: "text", key: "linkLabel", label: "Libellé du lien", placeholder: "En savoir plus" },
+      {
+        type: "boolean",
+        key: "active",
+        label: "Alerte active (poussée aux visiteurs)",
+      },
+    ],
+  };
+
   return {
     actualites: articlesConfig,
     evenements: eventsConfig,
@@ -332,6 +496,9 @@ function buildConfigs(): Record<string, CollectionConfig> {
     services: servicesConfig,
     demarches: demarchesConfig,
     quartiers: quartiersConfig,
+    anciensMaires: anciensMairesConfig,
+    promos: promosConfig,
+    alertes: alertesConfig,
     conseillers: conseillersConfig,
   };
 }
@@ -349,6 +516,9 @@ export default function ContenusPage() {
     { id: "services", label: "Services", icon: IconMap },
     { id: "demarches", label: "Démarches", icon: IconRepeat },
     { id: "quartiers", label: "Quartiers", icon: IconHome },
+    { id: "anciensMaires", label: "Anciens maires", icon: IconHistory },
+    { id: "promos", label: "Espace publicitaire", icon: IconStar },
+    { id: "alertes", label: "Alertes", icon: IconAlertTriangle },
     { id: "conseillers", label: "Conseillers", icon: IconUsers },
   ];
 
@@ -368,7 +538,7 @@ export default function ContenusPage() {
             className={`${radioButton} ${
               active === t.id
                 ? "bg-primary text-white"
-                : "bg-white text-slate-600 hover:bg-slate-100"
+                : "bg-surface text-slate-600 hover:bg-slate-100"
             }`}
           >
             <t.icon className="h-4 w-4" /> {t.label}

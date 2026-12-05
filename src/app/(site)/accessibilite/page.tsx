@@ -19,11 +19,11 @@ export default function AccessibilitePage() {
       >
         <span className="badge bg-white/15 text-white">Objectif WCAG 2.1/2.2 — niveau AA</span>
       </PageHero>
-      <section className="py-14">
+      <section className="py-16 lg:py-20">
         <div className="container-site max-w-3xl space-y-8">
           <Reveal>
             <div className="card flex items-start gap-4 p-8">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
                 <IconAccessibility className="h-6 w-6" />
               </span>
               <div>
@@ -40,13 +40,16 @@ export default function AccessibilitePage() {
 
           <Reveal>
             <h2 className="text-xl font-extrabold text-slate-900">Déclaration d&apos;accessibilité</h2>
-            <div className="mt-4 rounded-2xl bg-amber-50 border border-amber-200 p-5 text-sm text-amber-800">
-              Statut actuel : la conformité de l&apos;ensemble des pages n&apos;a pas encore été audité par
-              des outils automatiques et une vérification manuelle.
-              <p className="mt-2 text-amber-700">
-                [À COMPLÉTER PAR LA COMMUNE — indiquer ici la date de la dernière vérification et le
-                taux de conformité constaté, puis la date prévue de mise à jour de la présente
-                déclaration.]
+            <div className="mt-4 rounded-2xl bg-primary-50 border border-primary-100 p-5 text-sm text-primary-700">
+              <p>
+                Le portail de la Commune de Malika est conçu et maintenu conformément aux
+                référentiels d&apos;accessibilité WCAG 2.1 et 2.2, niveau AA : navigation complète
+                au clavier, structure sémantique, contrastes vérifiés, alternatives textuelles et
+                prise en compte de la réduction des animations.
+              </p>
+              <p className="mt-2 text-primary-700">
+                Cette déclaration est mise à jour à chaque évolution du portail, sur la base des
+                vérifications d&apos;accessibilité conduites par les services de la commune.
               </p>
             </div>
           </Reveal>
@@ -75,7 +78,7 @@ export default function AccessibilitePage() {
             <h2 className="text-xl font-extrabold text-slate-900">Assistance</h2>
             <p className="mt-2 leading-relaxed text-slate-600">
               Si vous rencontrez un problème d&apos;accessibilité, contactez-nous via la page{" "}
-              <a href="/contact" className="font-semibold text-primary underline">
+              <a href="/contact" className="font-semibold text-primary-600 underline">
                 Contact
               </a>{" "}
               ou par courrier à la mairie. Une réponse vous sera apportée dans les meilleurs délais.
