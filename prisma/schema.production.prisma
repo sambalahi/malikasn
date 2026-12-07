@@ -28,6 +28,7 @@ model User {
   role         String        @default("EDITEUR")
   department   String?
   service      String? // code de rattachement pour les agents de service (ex. "etat-civil")
+  permissions  String?       // permissions personnalisées JSON : [{"module":"voirie","actions":["view","edit"]}]
   active       Boolean       @default(true)
   lastLoginAt  DateTime?
   createdAt    DateTime      @default(now())

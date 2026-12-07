@@ -1,7 +1,4 @@
 import { NextResponse } from "next/server";
-import { mkdir, writeFile, unlink } from "fs/promises";
-import { randomUUID } from "crypto";
-import path from "path";
 import { prisma } from "@/lib/prisma";
 import { requireCan } from "@/lib/admin-context";
 import { writeAudit, clientIp } from "@/lib/audit";
@@ -9,11 +6,9 @@ import {
   ACCEPTED_IMAGE_MIMES,
   MAX_IMAGE_BYTES,
   sniffImageMime,
-  extFromMime,
   imageErrorReason,
 } from "@/lib/upload";
-
-const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
+import { deletePublicImage, isManagedUploadPath, storePublicImage } from "@/lib/storage";
 
 export async function GET(req: Request) {
   const guard = await requireCan("medias", "view");
@@ -78,38 +73,39 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: "Format non autorisé." }, { status: 415 });
     }
 
-    await mkdir(UPLOADS_DIR, { recursive: true });
-    const id = randomUUID();
-    const ext = extFromMime(mime);
-    const filename = `${id}${ext}`;
-    const uploadPath = path.join(UPLOADS_DIR, filename);
-
     const alt = typeof form.get("alt") === "string" ? String(form.get("alt")).trim() : undefined;
+    const stored = await storePublicImage(bytes, mime);
 
-    await writeFile(uploadPath, Buffer.from(bytes));
-    await prisma.media.create({
-      data: {
-        filename: file.name,
-        path: `/uploads/${filename}`,
-        mimeType: mime,
-        size,
-        alt: alt || null,
-        uploaderUserId: ctx.user.id,
-      },
-    });
+    try {
+      await prisma.media.create({
+        data: {
+          filename: file.name,
+          path: stored.path,
+          mimeType: mime,
+          size,
+          alt: alt || null,
+          uploaderUserId: ctx.user.id,
+        },
+      });
+    } catch (err) {
+      // Avoid orphaned files when DB insert fails.
+      await deletePublicImage(stored.path).catch(() => undefined);
+      throw err;
+    }
+
     void writeAudit({
       action: "MEDIA_UPLOAD",
       module: "medias",
       objectType: "media",
-      objectId: filename,
+      objectId: stored.path,
       result: "OK",
       email: ctx.user.email,
       userId: ctx.user.id,
       ip: clientIp(req),
-      data: { filename: file.name, path: `/uploads/${filename}`, size, mime },
+      data: { filename: file.name, path: stored.path, size, mime, backend: stored.backend },
     });
 
-    return NextResponse.json({ ok: true, path: `/uploads/${filename}`, mimeType: mime }, { status: 201 });
+    return NextResponse.json({ ok: true, path: stored.path, mimeType: mime }, { status: 201 });
   } catch {
     return NextResponse.json({ ok: false, error: "L'upload a échoué. Réessayez." }, { status: 500 });
   }
@@ -122,32 +118,22 @@ export async function DELETE(req: Request) {
 
   const url = new URL(req.url);
   const mediaPath = url.searchParams.get("path");
-  if (!mediaPath || !mediaPath.startsWith("/uploads/")) {
+  if (!mediaPath || !isManagedUploadPath(mediaPath)) {
     return NextResponse.json({ ok: false, error: "Chemin invalide." }, { status: 400 });
   }
 
   try {
-    const filename = mediaPath.replace(/^\/uploads\//, "");
-    // Sécurité : le nom de fichier est généré par nous (uuid.xxx), on refuse
-    // tout séparateur de chemin/navigation.
-    if (!/^[a-zA-Z0-9-]+\.(jpg|png|webp)$/.test(filename)) {
-      return NextResponse.json({ ok: false, error: "Chemin invalide." }, { status: 400 });
-    }
     const count = await prisma.media.count({ where: { path: mediaPath } });
     if (count === 0) {
       return NextResponse.json({ ok: false, error: "Fichier inconnu." }, { status: 404 });
     }
     const existing = await prisma.media.deleteMany({ where: { path: mediaPath } });
-    try {
-      await unlink(path.join(UPLOADS_DIR, filename));
-    } catch {
-      // fichier déjà absent : on ne bloque pas
-    }
+    await deletePublicImage(mediaPath);
     void writeAudit({
       action: "MEDIA_DELETE",
       module: "medias",
       objectType: "media",
-      objectId: filename,
+      objectId: mediaPath,
       result: "OK",
       email: ctx.user.email,
       userId: ctx.user.id,

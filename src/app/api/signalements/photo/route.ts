@@ -1,16 +1,10 @@
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "fs/promises";
-import { randomUUID } from "crypto";
-import path from "path";
 import {
   ACCEPTED_IMAGE_MIMES,
-  MAX_IMAGE_BYTES,
   sniffImageMime,
-  extFromMime,
   imageErrorReason,
 } from "@/lib/upload";
-
-const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
+import { storePublicImage } from "@/lib/storage";
 
 export async function POST(req: Request) {
   try {
@@ -37,15 +31,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: "Format non autorisé." }, { status: 415 });
     }
 
-    await mkdir(UPLOADS_DIR, { recursive: true });
-    const id = randomUUID();
-    const ext = extFromMime(mime);
-    const filename = `${id}${ext}`;
-    const uploadPath = path.join(UPLOADS_DIR, filename);
-    await writeFile(uploadPath, Buffer.from(bytes));
-
+    const stored = await storePublicImage(bytes, mime);
     return NextResponse.json(
-      { ok: true, path: `/uploads/${filename}`, mimeType: mime },
+      { ok: true, path: stored.path, mimeType: mime },
       { status: 201 },
     );
   } catch {
